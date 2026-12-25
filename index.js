@@ -2,6 +2,7 @@ const $ = selector => document.querySelector(selector);
 const dialog = $('dialog');
 const search = $('#search');
 const strip = $('#strip');
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const repo = 'https://github.com/ShenzheZhu/design-index';
 const params = new URLSearchParams(location.search);
 const copy = {
@@ -218,7 +219,7 @@ function showDetail() {
   }
   document.title = entry.name + ' · Design Index';
   $('#number').textContent = entry.id + '　' + text(entry.category);
-  if (entry.study) {
+  if (entry.study && !reducedMotion.matches) {
     const study = new Image();
     study.src = 'studies/' + entry.study + '.svg';
     study.alt = entry.name;
@@ -269,6 +270,9 @@ function bindControls() {
     showDetail();
   });
   window.addEventListener('hashchange', showDetail);
+  reducedMotion.addEventListener('change', () => {
+    if (dialog.open) showDetail();
+  });
   $('#previous').onclick = () => move(-1);
   $('#next').onclick = () => move(1);
   $('#close').onclick = dismiss;
