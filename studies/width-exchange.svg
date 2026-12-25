@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 1000 268" width="1000" height="268" role="img" aria-labelledby="title desc">
+  <title id="title">Width exchange</title>
+  <desc id="desc">Seven staggered prints. The red, green and blue prints take turns opening. Their artwork stays still as the edges slide.</desc>
+  <style>
+    /* Each moving window starts as a one-unit strip. Only the mask scales. */
+    @media (prefers-reduced-motion: no-preference) {
+      .left, .center, .right {
+        animation: left 10s cubic-bezier(.68,0,.24,1) infinite;
+      }
+      .center { animation-name: center }
+      .right { animation-name: right }
+    }
+    @keyframes left {
+      0%, 10%, 43%, 100% { transform: translateX(0) scaleX(98) }
+      18%, 35% { transform: translateX(0) scaleX(352) }
+    }
+    @keyframes center {
+      0%, 10%, 43%, 60%, 93%, 100% { transform: translateX(0) scaleX(352) }
+      18%, 35% { transform: translateX(254px) scaleX(98) }
+      68%, 85% { transform: translateX(0) scaleX(98) }
+    }
+    @keyframes right {
+      0%, 60%, 93%, 100% { transform: translateX(254px) scaleX(98) }
+      68%, 85% { transform: translateX(0) scaleX(352) }
+    }
+  </style>
+  <defs>
+    <clipPath id="red"><rect class="left" width="1" height="236" transform="scale(98 1)"/></clipPath>
+    <clipPath id="lime"><rect class="center" width="1" height="236" transform="scale(352 1)"/></clipPath>
+    <clipPath id="blue"><rect class="right" width="1" height="236" transform="translate(254) scale(98 1)"/></clipPath>
+    <pattern id="lines" width="14" height="14" patternUnits="userSpaceOnUse" patternTransform="rotate(33)">
+      <rect width="14" height="14" fill="#141414"/>
+      <rect width="6" height="14" fill="#f3f0e7"/>
+    </pattern>
+    <pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(-16)">
+      <rect width="12" height="12" fill="#eeede6"/>
+      <circle cx="6" cy="6" r="4.8" fill="#141414"/>
+    </pattern>
+    <g id="ray">
+      <path d="M-3 -15L-14 -163H14L3 -15Z"/>
+    </g>
+    <g id="fan">
+      <use xlink:href="#ray"/>
+      <use xlink:href="#ray" transform="rotate(18)"/>
+      <use xlink:href="#ray" transform="rotate(36)"/>
+      <use xlink:href="#ray" transform="rotate(54)"/>
+      <use xlink:href="#ray" transform="rotate(72)"/>
+    </g>
+    <path id="wave" d="M-12 0 Q35 -50 87 0T186 0T285 0T384 0" fill="none" stroke="#f2efdf" stroke-width="7"/>
+    <g id="waves">
+      <use xlink:href="#wave"/>
+      <use xlink:href="#wave" y="14"/>
+      <use xlink:href="#wave" y="28"/>
+      <use xlink:href="#wave" y="42"/>
+      <use xlink:href="#wave" y="56"/>
+    </g>
+    <g id="ink1">
+      <rect width="352" height="236" fill="#abcdfc"/>
+      <path fill="#163ceb" d="M0 11h112v113L0 11Zm126 100v115h98zM224 10a98 98 0 0 0 0 196ZM238 10h114v196H238z"/>
+    </g>
+    <g id="ink5">
+      <rect width="352" height="236" fill="#ffadcc"/>
+      <path fill="#151311" d="M0 12a98 98 0 0 1 0 196zM127 12a98 98 0 0 1 0 196zM254 12a98 98 0 0 1 0 196z"/>
+    </g>
+  </defs>
+
+  <rect y="6" width="98" height="236" fill="url(#lines)"/>
+  <g transform="translate(108 29)">
+    <rect width="98" height="236" fill="#abcdfc"/>
+    <path fill="#163ceb" d="M98 10a98 98 0 0 0 0 196ZM0 112v114h98z"/>
+  </g>
+  <!-- The three windows share 548 units of ink and two 10-unit gutters. -->
+  <g transform="translate(216 14)" clip-path="url(#red)">
+    <g id="ink2">
+      <rect width="352" height="236" fill="#ff4928"/>
+      <g fill="none" stroke="#151311" stroke-width="4" transform="translate(176 118)">
+        <ellipse id="loop" rx="156" ry="61" transform="rotate(-30)"/>
+        <use xlink:href="#loop" transform="rotate(9)"/>
+        <use xlink:href="#loop" transform="rotate(18)"/>
+        <use xlink:href="#loop" transform="rotate(27)"/>
+        <use xlink:href="#loop" transform="rotate(36)"/>
+        <use xlink:href="#loop" transform="rotate(45)"/>
+        <use xlink:href="#loop" transform="rotate(54)"/>
+        <use xlink:href="#loop" transform="rotate(63)"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(324 0)" clip-path="url(#lime)">
+    <g id="ink3">
+      <rect width="352" height="236" fill="#d4f64b"/>
+      <g transform="translate(176 118) rotate(6)" fill="#111">
+        <use xlink:href="#fan"/>
+        <use xlink:href="#fan" transform="rotate(90)"/>
+        <use xlink:href="#fan" transform="rotate(180)"/>
+        <use xlink:href="#fan" transform="rotate(270)"/>
+      </g>
+    </g>
+  </g>
+  <g transform="translate(432 21)" clip-path="url(#blue)">
+    <g id="ink4">
+      <rect width="352" height="236" fill="#1938e6"/>
+      <use xlink:href="#waves" y="-21"/>
+      <use xlink:href="#waves" y="49"/>
+      <use xlink:href="#waves" y="119"/>
+      <use xlink:href="#waves" y="189"/>
+      <use xlink:href="#wave" y="259"/>
+    </g>
+  </g>
+  <g transform="translate(794 9)">
+    <rect width="98" height="236" fill="#ffadcc"/>
+    <path fill="#151311" d="M0 12a98 98 0 0 1 0 196z"/>
+  </g>
+  <rect x="902" y="31" width="98" height="236" fill="url(#dots)"/>
+</svg>

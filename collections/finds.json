@@ -1,0 +1,38 @@
+[
+  {
+    "id": "C03",
+    "name": "Rauno Freiberg",
+    "category": "motion",
+    "url": "https://rauno.me/",
+    "en": "On Rauno’s site, scroll down and the posters move left. Above them, a tick opens into a tiny rectangle. Cover the row with a finger. Can you still tell how many posters are left?",
+    "zh": "在 Rauno 的主页往下滚，海报向左走。上面那排刻度里，当前的一格会撑开成小方框。用手挡住这一排，还看得出有几张没翻吗？",
+    "via": "https://xhslink.com/o/3BB3hOWpzc4",
+    "credit": "Geode",
+    "note": "scroll-index",
+    "study": "scroll-index"
+  },
+  {
+    "id": "C02",
+    "name": "Effect.app",
+    "category": "tools",
+    "url": "https://effect.app/explore",
+    "en": "In this study, the same flower cycles through cyanotype, ink stamp, Riso and ASCII. Which treatment keeps the little opening in the center clear at thumbnail size?",
+    "zh": "这个练习用同一朵花依次试了蓝晒、拓印、孔版印刷和 ASCII。缩到手机预览大小，哪种效果还能看清花心的留白？",
+    "via": "https://xhslink.com/m/7nYHciJcoQK",
+    "credit": "HiHi小壮",
+    "note": "print-effects",
+    "study": "print-effects"
+  },
+  {
+    "id": "C01",
+    "name": "Expanding cards",
+    "category": "motion",
+    "url": "https://x.com/eduardbodak/status/2130610225723879735",
+    "en": "In Eduard Bodak’s carousel, an opening card takes exactly the width its neighbor gives up. Watch the outer strips in this study. They stay put while the masks move.",
+    "zh": "Eduard Bodak 的轮播里，左边的卡片收起多少，右边就展开多少。观察这个练习最外侧的窄条，裁切窗口移动时，它们留在原位。",
+    "via": "https://xhslink.com/o/AcauiSLDNb5",
+    "credit": "血宝石",
+    "note": "width-exchange",
+    "study": "width-exchange"
+  }
+]

@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Design Index — Shenzhe Zhu</title>
+  <meta name="description" content="A visual index of personal websites, portfolio layouts, interaction studies and tools, collected by Shenzhe Zhu.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d4f64b'/%3E%3Cpath d='M16 2v28M2 16h28M6 6l20 20M6 26L26 6' stroke='black' stroke-width='4'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="index.css">
+  <script defer src="index.js"></script>
+</head>
+<body>
+  <header>
+    <h1><a href="./">Design Index</a><sup id="total"></sup></h1>
+    <div class="credit"><span data-copy="by">Collected by</span><br><a href="https://shenzhezhu.github.io/">Shenzhe Zhu ↗</a></div>
+    <nav>
+      <button id="language" lang="zh">中文</button>
+      <a href="https://github.com/ShenzheZhu/design-index">GitHub ↗</a>
+      <a href="https://github.com/ShenzheZhu/design-index/issues/new?template=reference.yml" data-copy="submit">Submit ↗</a>
+    </nav>
+  </header>
+  <main>
+    <figure>
+      <div id="strip" role="group" aria-label="Expanding cards"></div>
+      <figcaption>
+        <a href="#C01"><span data-copy="study">Study 01</span> &nbsp; <span data-copy="cards">Expanding cards</span> ↗</a>
+        <a href="https://x.com/eduardbodak/status/2130610225723879735" data-copy="after">After Eduard Bodak ↗</a>
+      </figcaption>
+    </figure>
+    <div class="controls">
+      <div class="filters" role="group" aria-label="Categories"></div>
+      <div class="tools">
+        <label class="search">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.3"/><path d="m15.5 15.5 6 6"/></svg>
+          <input id="search" type="search" placeholder="Search" autocomplete="off" aria-label="Search" aria-keyshortcuts="/">
+        </label>
+        <button id="grid" aria-label="Grid" aria-pressed="true"><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M1 1h8v8H1zM11 1h8v8h-8zM1 11h8v8H1zM11 11h8v8h-8z"/></svg></button>
+        <button id="list" aria-label="List" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M0 2h20v2H0zM0 9h20v2H0zM0 16h20v2H0z"/></svg></button>
+      </div>
+    </div>
+    <p id="result" role="status"></p>
+    <ul id="entries"></ul>
+    <noscript><a href="https://github.com/ShenzheZhu/design-index">Browse the collection on GitHub ↗</a></noscript>
+  </main>
+  <footer>
+    <span data-copy="maps">The drawings interpret layouts as they appeared when collected. Follow each link to see the original.</span>
+    <a href="#top" data-copy="back">Back to top ↑</a>
+  </footer>
+  <dialog aria-labelledby="name">
+    <div class="detail-bar">
+      <span id="number"></span>
+      <button id="close" autofocus data-copy="close">Close ×</button>
+    </div>
+    <div id="art"></div>
+    <h2 id="name"></h2>
+    <p id="observation"></p>
+    <div class="detail-bar">
+      <div id="sources"></div>
+      <div class="arrows"><button id="previous" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>
+    </div>
+  </dialog>
+</body>
+</html>

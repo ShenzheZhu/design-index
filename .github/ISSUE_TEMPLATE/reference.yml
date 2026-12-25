@@ -1,0 +1,20 @@
+name: Save a reference · 收录链接
+description: Share a public design reference. A link is enough.
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Source link · 来源链接
+      description: This issue is public. Use a public link without private access tokens.
+      placeholder: https://
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: What caught your eye? · 喜欢哪个细节？
+      placeholder: The caption starts at the spine of the book.
+  - type: input
+    id: credit
+    attributes:
+      label: Creator or original source · 作者或原出处

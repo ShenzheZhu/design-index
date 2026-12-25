@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 160 100" width="640" height="400">
+  <style>
+    .plate { opacity: 0 }
+    .blue { opacity: 1 }
+    @media (prefers-reduced-motion: no-preference) {
+      .plate { animation: expose 8s steps(1) infinite }
+      .ink { animation-delay: -6s }
+      .riso { animation-delay: -4s }
+      .type { animation-delay: -2s }
+    }
+    @keyframes expose { 0% { opacity: 1 } 25%,100% { opacity: 0 } }
+  </style>
+  <defs>
+    <mask id="eye" maskUnits="userSpaceOnUse" x="0" y="0" width="160" height="115">
+      <path fill="white" d="M0 0h160v115H0z"/>
+      <circle cx="79" cy="41" r="7.5"/>
+    </mask>
+    <g id="daisy" mask="url(#eye)">
+      <path d="M72 103C72 86 88 71 78 51Q99 66 78 101ZM80 95Q84 71 121 71Q110 94 80 95ZM74 103Q47 101 38 74Q70 74 74 103Z"/>
+      <g transform="translate(79 41) rotate(13)">
+        <path id="pair" d="M0 0C-7-12-15-35 0-35S7-12 0 0C7 12 15 35 0 35S-7 12 0 0"/>
+        <use xlink:href="#pair" transform="rotate(45)"/>
+        <use xlink:href="#pair" transform="rotate(90)"/>
+        <use xlink:href="#pair" transform="rotate(135)"/>
+      </g>
+      <circle cx="79" cy="41" r="15"/>
+    </g>
+    <mask id="silhouette">
+      <use xlink:href="#daisy" fill="white"/>
+    </mask>
+    <filter id="grain" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".95" numOctaves="3" seed="4"/>
+      <feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  4 0 0 0 -2.1"/>
+    </filter>
+    <filter id="press" color-interpolation-filters="sRGB">
+      <feTurbulence type="fractalNoise" baseFrequency=".74" numOctaves="2" seed="27" result="dust"/>
+      <feDisplacementMap in="SourceGraphic" in2="dust" scale="2" xChannelSelector="R" yChannelSelector="G"/>
+    </filter>
+    <pattern id="screen" width="3" height="3" patternUnits="userSpaceOnUse" patternTransform="rotate(25)">
+      <circle cx="1.5" cy="1.5" r="1.32" fill="#0b8ae2"/>
+    </pattern>
+    <pattern id="letters" width="14.4" height="8" patternUnits="userSpaceOnUse">
+      <text fill="#191813" font-family="monospace" font-weight="bold" font-size="4"><tspan x="0" y="3">#X@&amp;#X</tspan><tspan x="0" y="7">@x+#X@</tspan></text>
+    </pattern>
+  </defs>
+  <g class="plate blue">
+    <path fill="#072ab4" d="M0 0h160v100H0z"/>
+    <use xlink:href="#daisy" fill="#f6f8ec" filter="url(#press)"/>
+    <path filter="url(#grain)" opacity=".21" d="M0 0h160v100H0z"/>
+  </g>
+  <g class="plate ink">
+    <path fill="#f8f3df" d="M0 0h160v100H0z"/>
+    <use xlink:href="#daisy" fill="#10100e" filter="url(#press)"/>
+    <path filter="url(#grain)" opacity=".68" d="M0 0h160v100H0z"/>
+  </g>
+  <g class="plate riso">
+    <path fill="#fff9eb" d="M0 0h160v100H0z"/>
+    <use xlink:href="#daisy" x="-2" y="-1" fill="#ff421f"/>
+    <path d="M0 0h160v100H0z" transform="translate(2 1)" mask="url(#silhouette)" fill="url(#screen)" style="mix-blend-mode:multiply"/>
+    <path filter="url(#grain)" opacity=".3" d="M0 0h160v100H0z"/>
+  </g>
+  <g class="plate type">
+    <path fill="#fdfdfa" d="M0 0h160v100H0z"/>
+    <path d="M0 0h160v100H0z" mask="url(#silhouette)" fill="url(#letters)"/>
+  </g>
+</svg>

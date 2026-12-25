@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="640" height="400" viewBox="0 0 160 100" role="img" aria-labelledby="title desc">
+  <title id="title">Poster index</title>
+  <desc id="desc">As four geometric posters slide past, a small rectangle in the row of ticks follows the current poster.</desc>
+  <style>
+    @media (prefers-reduced-motion: no-preference) {
+      #row, .tick, .ink {
+        animation: slide 13s cubic-bezier(.64,0,.22,1) infinite;
+      }
+      .tick { animation-name: tick }
+      .ink { animation-name: ink }
+    }
+    @keyframes slide {
+      0%, 9%, 100% { transform: translateX(0) }
+      15%, 24%, 85%, 94% { transform: translateX(-120px) }
+      30%, 39%, 70%, 79% { transform: translateX(-240px) }
+      45%, 64% { transform: translateX(-360px) }
+    }
+    /* Compress the active marker as it crosses the gutter, then unfold it. */
+    @keyframes tick {
+      0%, 9%, 100% { transform: translateX(0) }
+      12%, 97% { transform: translateX(5px) }
+      15%, 24%, 85%, 94% { transform: translateX(10px) }
+      27%, 82% { transform: translateX(15px) }
+      30%, 39%, 70%, 79% { transform: translateX(20px) }
+      42%, 67% { transform: translateX(25px) }
+      45%, 64% { transform: translateX(30px) }
+    }
+    @keyframes ink {
+      0%, 9%, 15%, 24%, 30%, 39%, 45%, 64%, 70%, 79%, 85%, 94%, 100% { transform: scaleX(1) }
+      12%, 27%, 42%, 67%, 82%, 97% { transform: scaleX(.12) }
+    }
+  </style>
+  <rect width="160" height="100" fill="#e8e8e8"/>
+  <g transform="translate(65 8)" stroke-width=".6">
+    <path d="M0 -2v4 M10 -2v4 M20 -2v4 M30 -2v4" stroke="#929292"/>
+    <g class="tick">
+      <rect class="ink" x="-3.5" y="-2" width="7" height="4" stroke="#111" fill="#e8e8e8"/>
+    </g>
+  </g>
+  <g id="row">
+    <g transform="translate(22 15)">
+      <rect width="116" height="70" fill="#fff"/>
+      <circle cx="81" cy="35" r="35" fill="#ff5"/>
+      <path d="M6 10h54M13 20h48M6 30h42M13 40h32M6 50h69M13 60h79" stroke="#181818" stroke-width="5"/>
+    </g>
+    <g transform="translate(142 15)">
+      <rect width="116" height="70" fill="white"/>
+      <path d="M9 9h26a26 26 0 1 1 0 52H9z" fill="none" stroke="#111" stroke-width="9"/>
+      <circle cx="81" cy="35" r="35" fill="#ff630c"/>
+      <circle cx="81" cy="35" r="7" fill="#fff"/>
+    </g>
+    <g transform="translate(262 15)">
+      <rect width="116" height="70" fill="#133bdf"/>
+      <g id="pointer" fill="none" stroke="#f4efdd" stroke-width="7">
+        <path d="M1 35h42M23 13l22 22-22 22"/>
+      </g>
+      <use xlink:href="#pointer" x="32"/>
+      <use xlink:href="#pointer" x="64"/>
+    </g>
+    <g transform="translate(382 15)">
+      <rect width="116" height="70" fill="#ffbada"/>
+      <path d="M0 5a30 30 0 0 1 0 60M28 5a30 30 0 0 1 0 60M57 5a30 30 0 0 1 0 60M86 5a30 30 0 0 1 0 60" fill="#101010"/>
+    </g>
+  </g>
+</svg>
