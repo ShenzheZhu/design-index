@@ -6,7 +6,6 @@ const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
 const repo = 'https://github.com/ShenzheZhu/design-index';
 const params = new URLSearchParams(location.search);
 const copy = {
-  by: ['Collected by', '收集者'],
   submit: ['Submit ↗', '收录链接 ↗'],
   study: ['Study 01', '练习 01'],
   cards: ['Expanding cards', '卡片展开'],
@@ -214,10 +213,8 @@ function showDetail() {
   const entry = current();
   if (!entry) {
     dialog.close();
-    document.title = 'Design Index — Shenzhe Zhu';
     return;
   }
-  document.title = entry.name + ' · Design Index';
   $('#number').textContent = entry.id + '　' + text(entry.category);
   if (entry.study && !reducedMotion.matches) {
     const study = new Image();
