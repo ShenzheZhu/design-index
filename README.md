@@ -47,7 +47,9 @@ For a longer entry, copy the [note template](notes/template.md) and link it from
 
 The site reads the two bilingual Markdown tables above and [finds.json](collections/finds.json) directly. An issue stays in the inbox until someone adds it to the index.
 
-For a new find, prepend an object with a unique C number, a name, a category (`motion`, `tools`, `homepages` or `portfolios`) and a public HTTPS URL. Add `en` and `zh` for observations, `via` and `credit` for the person who shared it, and `note` for the filename in `notes/` without its extension. For an original SVG demo, set `study` to its filename in `studies/` without the extension. A matching symbol in [maps.svg](maps.svg) supplies an optional drawing. The site uses a default print until you draw one.
+The website groups entries by their `dateAdded` (YYYY-MM-DD, collection date), newest first. Earlier entries without a recorded date remain in the original collection group. Category and search filters continue to apply within each date.
+
+For a new find, prepend an object with a unique C number, a name, a category (`motion`, `tools`, `homepages` or `portfolios`) and a public HTTPS URL. Add `dateAdded` for the actual collection date, `en` and `zh` for observations, `via` and `credit` for the person who shared it, and `note` for the filename in `notes/` without its extension. For an original SVG demo, set `study` to its filename in `studies/` without the extension. A matching symbol in [maps.svg](maps.svg) supplies an optional drawing. The site uses a default print until you draw one.
 
 Run `python3 -m http.server 8000` from the repository root and visit [localhost](http://localhost:8000/). GitHub Pages serves the same files from `main`.
 

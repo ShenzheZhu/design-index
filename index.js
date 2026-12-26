@@ -29,6 +29,7 @@ const copy = {
   note: ['Notes ↗', '笔记 ↗'],
   clear: ['Clear filters', '清除筛选'],
   empty: ['No matches.', '没有匹配的条目。'],
+  earlier: ['Earlier collection', '早期收藏'],
   error: ['Could not load the index.', '暂时无法加载索引。'],
   print: ['Expand print ', '展开图案 ']
 };
@@ -136,18 +137,47 @@ function renderCard(entry) {
   return li;
 }
 
+// Dates describe when a reference entered the index, not its release date.
+function addedDate(entry) {
+  return /^\d{4}-\d{2}-\d{2}$/.test(entry.dateAdded || '') ? entry.dateAdded : '';
+}
+
+function dateLabel(date) {
+  return date ? date.replaceAll('-', '.') : text('earlier');
+}
+
+function renderDatedCards(items) {
+  const groups = new Map();
+  for (const entry of items) {
+    const date = addedDate(entry);
+    if (!groups.has(date)) groups.set(date, []);
+    groups.get(date).push(entry);
+  }
+  return Array.from(groups, ([date, group]) => {
+    const heading = node('li', '', 'date-group');
+    const title = node('h3', dateLabel(date));
+    if (date) {
+      const time = node('time', dateLabel(date));
+      time.dateTime = date;
+      title.replaceChildren(time);
+    }
+    heading.append(title, node('span', '(' + group.length + ')', 'date-count'));
+    return [heading, ...group.map(renderCard)];
+  }).flat();
+}
+
 function renderResults() {
   const words = search.value.trim().toLowerCase().split(/\s+/);
   results = entries.filter(entry => {
     if (category !== 'all' && entry.category !== category) return false;
-    const haystack = [entry.id, entry.name, entry.url, entry.en, entry.zh, entry.credit, entry.via,
+    const haystack = [entry.id, entry.name, entry.url, entry.en, entry.zh, entry.credit, entry.via, addedDate(entry), dateLabel(addedDate(entry)),
       ...copy[entry.category]].join(' ').toLowerCase();
     return words.every(word => haystack.includes(word));
-  });
+  }).sort((a, b) => addedDate(b).localeCompare(addedDate(a)));
   $('#entries').classList.toggle('list', list);
   $('#grid').setAttribute('aria-pressed', !list);
   $('#list').setAttribute('aria-pressed', list);
-  $('#entries').replaceChildren(...results.map(renderCard));
+  $('#entries').replaceChildren(...renderDatedCards(results));
   for (const button of $('.filters').children) {
     button.setAttribute('aria-pressed', button.value === category);
   }
@@ -215,7 +245,7 @@ function showDetail() {
     dialog.close();
     return;
   }
-  $('#number').textContent = entry.id + '　' + text(entry.category);
+  $('#number').textContent = entry.id + '　' + text(entry.category) + (addedDate(entry) ? '　' + dateLabel(addedDate(entry)) : '');
   if (entry.study && !reducedMotion.matches) {
     const study = new Image();
     study.src = 'studies/' + entry.study + '.svg';
