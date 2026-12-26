@@ -12,6 +12,8 @@ I collect details I want to remember when I sit down to design. A caption that l
 
 | | Note | Detail |
 | --- | --- | --- |
+| [C05](https://shenzhezhu.github.io/design-index/#C05) | [A layout tool with three decisions](notes/exhibition-format.md) | Write within a shared print format. |
+| [C04](https://shenzhezhu.github.io/design-index/#C04) | [The ghost under the grid](notes/letterform-ghost.md) | Reference geometry stays separate from editable material. |
 | [C03](https://shenzhezhu.github.io/design-index/#C03) | [A scrollbar in miniature](notes/scroll-index.md) | How does Rauno Freiberg show where you are in a row of posters? |
 | [C02](https://shenzhezhu.github.io/design-index/#C02) | [One image, four print treatments](notes/print-effects.md) | Which details survive a change in texture? |
 | [C01](https://shenzhezhu.github.io/design-index/#C01) | [Expanding cards](notes/width-exchange.md) | Two windows share a fixed width. |

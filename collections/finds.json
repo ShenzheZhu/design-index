@@ -1,5 +1,133 @@
 [
   {
+    "id": "C11",
+    "name": "Press — ui.toys",
+    "category": "motion",
+    "url": "https://ui.toys/003/",
+    "en": "The film list sits on a single vivid poster, with compact yellow lettering and raised letter-shaped forms scattered across a red surface. The dates sit just outside the titles. It reads as a printed object with depth rather than a conventional movie catalog.",
+    "zh": "电影片名集中在一张鲜艳海报上，黄色紧凑文字与散落的浮雕字形置于红色表面。年份贴在标题边缘。它更像有厚度的印刷物，而不是常规电影目录。",
+    "via": "https://tympanus.net/codrops/2026/12/17/new-on-the-creative-web-1/",
+    "credit": "Codrops",
+    "creator": "Luis Bizarro",
+    "dateAdded": "2026-12-26",
+    "related": [
+      "C02",
+      "A18"
+    ]
+  },
+  {
+    "id": "C10",
+    "name": "The Component Gallery",
+    "category": "tools",
+    "url": "https://component.gallery/components/combobox/",
+    "en": "A component page puts a schematic above comparable examples from different design systems. Alternative names, technology and implementation features appear in the same place for each example. The taxonomy makes different names for the same interaction easy to connect.",
+    "zh": "组件页面上方是交互示意，下方并排展示不同设计系统的实例。别名、技术与实现特性在每个实例中的位置一致。它把名称不同、实质相近的交互自然关联起来。",
+    "via": "https://component.gallery/",
+    "credit": "The Component Gallery",
+    "creator": "Iain Bean",
+    "dateAdded": "2026-12-26",
+    "related": [
+      "A15"
+    ]
+  },
+  {
+    "id": "C09",
+    "name": "DialKit",
+    "category": "tools",
+    "url": "https://joshpuckett.me/dialkit",
+    "en": "A parameter panel puts offset, scale, opacity and a spring-curve preview next to the interface they control. The documentation treats adjusting the real design as the work, so a chosen value can be saved instead of translated back into another prompt.",
+    "zh": "参数面板把偏移、缩放、透明度与弹簧曲线放在实际界面旁。文档强调直接调整真实设计，选好的参数可以保存，不必再翻译成下一轮提示词。",
+    "via": "https://tympanus.net/codrops/2026/12/17/new-on-the-creative-web-1/",
+    "credit": "Codrops",
+    "creator": "Josh Puckett",
+    "dateAdded": "2026-12-26",
+    "related": [
+      "C01",
+      "C04"
+    ]
+  },
+  {
+    "id": "C08",
+    "name": "Whole Earth Index",
+    "category": "portfolios",
+    "url": "https://wholeearth.info/",
+    "en": "The six publication names form a numbered, black-and-white directory before individual issues appear. Rather than flattening related magazines into one search result, the index gives each series its own identity and chronology, making a large archive feel like a bookshelf.",
+    "zh": "进入具体期刊之前，六个刊名先组成编号的黑白目录。相关杂志没有被压缩成一堆搜索结果，每个出版系列保留自己的身份和时间脉络，庞大档案像一面书架。",
+    "via": "https://wholeearth.info/information",
+    "credit": "Whole Earth Index",
+    "creator": "Jon Gacnik with Mindy Seu",
+    "dateAdded": "2026-12-26",
+    "related": [
+      "A18",
+      "B35"
+    ]
+  },
+  {
+    "id": "C07",
+    "name": "Experimental Jetset",
+    "category": "homepages",
+    "url": "https://www.experimentaljetset.nl/",
+    "en": "Tiny monospaced navigation and a live clock leave the rest of the page to four large words. The archive then switches to full-width typographic material. Scale, rather than decoration, makes the distinction between navigation and work unmistakable.",
+    "zh": "极小的等宽导航和时钟把其余空间留给四个大字。进入档案，又切换为满幅排版作品。仅靠尺度变化，就把导航和作品清楚地区分开。",
+    "via": "https://www.designboom.com/design/experimental-jetset-update-their-website/",
+    "credit": "Designboom",
+    "creator": "Experimental Jetset",
+    "dateAdded": "2026-12-26",
+    "related": [
+      "A04",
+      "A08"
+    ]
+  },
+  {
+    "id": "C06",
+    "name": "NIKS Digital Archive",
+    "category": "portfolios",
+    "url": "https://niksarchive.com/",
+    "en": "A compact bar above a wall of work offers categories, a random order and a density slider. Photographs, code and printed graphics can occupy the same grid. The controls make the archive a collection to rearrange, not only a portfolio to scroll.",
+    "zh": "作品墙上方只有一排紧凑的分类、随机排序和密度滑杆。摄影、代码和印刷图形共用网格。浏览者不只能滚动作品集，也可以根据自己的需要重新排列收藏。",
+    "via": "https://niksarchive.com/",
+    "credit": "Nik",
+    "creator": "Nik (Nik via M)",
+    "dateAdded": "2026-12-26",
+    "related": [
+      "A14",
+      "A18"
+    ]
+  },
+  {
+    "id": "C05",
+    "name": "Exhibition Format Editor",
+    "category": "tools",
+    "url": "https://exhibition-format-editor.v-a-c.org/",
+    "en": "Choose a text-only module, then one of three type sizes. The live composition appears beside the input rather than behind a layout toolbar. The author makes decisions about the message and scale, while the exhibition system keeps the format consistent.",
+    "zh": "选择纯文字模块，再从三种字号中选一种。编辑框旁立即出现排版预览，而不是一整排专业排版工具。作者决定内容和尺度，展览系统负责维持统一格式。",
+    "via": "https://f451.studio/projects/exhibition-format-editor",
+    "credit": "F451",
+    "creator": "F451 (Domitille Debret & Quentin Creuzet), under the direction of Space Caviar",
+    "dateAdded": "2026-12-26",
+    "related": [
+      "A07",
+      "C04"
+    ],
+    "note": "exhibition-format"
+  },
+  {
+    "id": "C04",
+    "name": "Type Experimenter",
+    "category": "tools",
+    "url": "https://www.ritsumei.ac.jp/~haimes/apps/type-experimenter/",
+    "en": "In Letterforms, turn on the ghost of another letter underneath the five-by-five grid. Place a module in an empty square, then undo. The ghost makes consistent curves and stroke widths tangible without taking you out of the drawing.",
+    "zh": "在 Letterforms 打开另一个字母的叠影，在五乘五网格的空格放入模块，再撤销。无需离开绘制界面，就能直观看出曲线与笔画粗细是否统一。",
+    "via": "https://www.ritsumei.ac.jp/~haimes/apps/",
+    "credit": "Paul Haimes",
+    "creator": "Paul Haimes",
+    "dateAdded": "2026-12-26",
+    "related": [
+      "C02"
+    ],
+    "note": "letterform-ghost"
+  },
+  {
     "id": "C03",
     "name": "Rauno Freiberg",
     "category": "motion",
