@@ -19,20 +19,9 @@
     </nav>
   </header>
   <main>
-    <figure>
-      <div id="strip" role="group" aria-label="Expanding cards"></div>
-      <figcaption>
-        <a href="#C01"><span data-copy="study">Study 01</span> &nbsp; <span data-copy="cards">Expanding cards</span> ↗</a>
-        <a href="https://x.com/eduardbodak/status/2130610225723879735" data-copy="after">After Eduard Bodak ↗</a>
-      </figcaption>
-    </figure>
     <div class="controls">
       <div class="filters" role="group" aria-label="Categories"></div>
       <div class="tools">
-        <select id="sort" aria-label="Sort by collection date">
-          <option value="newest">Newest first</option>
-          <option value="oldest">Oldest first</option>
-        </select>
         <label class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.3"/><path d="m15.5 15.5 6 6"/></svg>
           <input id="search" type="search" placeholder="Search" autocomplete="off" aria-label="Search" aria-keyshortcuts="/">
@@ -55,6 +44,13 @@
       <button id="close" autofocus data-copy="close">Close ×</button>
     </div>
     <div id="art"></div>
+    <figure id="study-preview" hidden>
+      <div id="strip" role="group" aria-label="Expanding cards"></div>
+      <figcaption>
+        <span data-copy="study">Study 01</span>
+        <a href="https://x.com/eduardbodak/status/2130610225723879735" data-copy="after">After Eduard Bodak ↗</a>
+      </figcaption>
+    </figure>
     <h2 id="name"></h2>
     <p id="observation"></p>
     <div class="detail-bar">

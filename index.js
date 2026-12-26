@@ -29,10 +29,6 @@ const copy = {
   note: ['Notes ↗', '笔记 ↗'],
   clear: ['Clear filters', '清除筛选'],
   empty: ['No matches.', '没有匹配的条目。'],
-  earlier: ['Earlier collection', '早期收藏'],
-  sort: ['Sort by collection date', '按收录日期排序'],
-  newest: ['Newest first', '最新优先'],
-  oldest: ['Oldest first', '最早优先'],
   error: ['Could not load the index.', '暂时无法加载索引。'],
   print: ['Expand print ', '展开图案 ']
 };
@@ -40,7 +36,7 @@ const categories = ['all', 'homepages', 'portfolios', 'motion', 'tools'];
 let zh = params.get('lang') === 'zh';
 let category = categories.includes(params.get('category')) ? params.get('category') : 'all';
 let list = params.get('view') === 'list';
-let sort = params.get('sort') === 'oldest' ? 'oldest' : 'newest';
+params.delete('sort');
 search.value = params.get('q') || '';
 let entries = [];
 let results = [];
@@ -86,6 +82,7 @@ function buildStrip() {
   strip.addEventListener('keydown', event => {
     if (!['ArrowLeft', 'ArrowRight'].includes(event.key)) return;
     event.preventDefault();
+    event.stopPropagation();
     const next = event.key === 'ArrowLeft'
       ? event.target.previousElementSibling || strip.lastElementChild
       : event.target.nextElementSibling || strip.firstElementChild;
@@ -105,14 +102,14 @@ function buildStrip() {
 }
 
 // Each collection has parallel English and Chinese Markdown tables keyed by ID.
-function readCollection(markdown, category) {
+function readCollection(markdown, category, dates) {
   const rows = new Map();
   for (const line of markdown.split('\n')) {
     const match = line.match(/^\| ([AB]\d+) \| \[([^\]]+)\]\((https:\/\/[^)]+)\) \| (.+) \|$/);
     if (!match) continue;
     const [, id, name, url, note] = match;
     if (rows.has(id)) rows.get(id).zh = note;
-    else rows.set(id, {id, name, url, category, en: note});
+    else rows.set(id, {id, name, url, category, en: note, dateAdded: dates[id]});
   }
   return [...rows.values()];
 }
@@ -147,7 +144,7 @@ function addedDate(entry) {
 }
 
 function dateLabel(date) {
-  return date ? date.replaceAll('-', '.') : text('earlier');
+  return date ? date.replaceAll('-', '.') : '';
 }
 
 function renderDatedCards(items) {
@@ -158,14 +155,13 @@ function renderDatedCards(items) {
     groups.get(date).push(entry);
   }
   return Array.from(groups, ([date, group]) => {
+    if (!date) return group.map(renderCard);
     const heading = node('li', '', 'date-group');
-    const title = node('h3', dateLabel(date));
-    if (date) {
-      const time = node('time', dateLabel(date));
-      time.dateTime = date;
-      title.replaceChildren(time);
-    }
-    heading.append(title, node('span', '(' + group.length + ')', 'date-count'));
+    const time = node('time', dateLabel(date));
+    time.dateTime = date;
+    const title = node('h2');
+    title.append(time);
+    heading.append(title);
     return [heading, ...group.map(renderCard)];
   }).flat();
 }
@@ -180,9 +176,8 @@ function renderResults() {
   }).sort((a, b) => {
     const aDate = addedDate(a), bDate = addedDate(b);
     if (!aDate || !bDate) return Number(!aDate) - Number(!bDate);
-    return sort === 'oldest' ? aDate.localeCompare(bDate) : bDate.localeCompare(aDate);
+    return bDate.localeCompare(aDate);
   });
-  $('#sort').value = sort;
   $('#entries').classList.toggle('list', list);
   $('#grid').setAttribute('aria-pressed', !list);
   $('#list').setAttribute('aria-pressed', list);
@@ -204,7 +199,7 @@ function renderResults() {
   }
   for (const [key, value] of Object.entries({
     q: search.value.trim(), category: category !== 'all' && category,
-    view: list && 'list', lang: zh && 'zh', sort: sort === 'oldest' && 'oldest'
+    view: list && 'list', lang: zh && 'zh'
   })) {
     if (value) params.set(key, value);
     else params.delete(key);
@@ -222,8 +217,6 @@ function renderIndex() {
     $('#' + id).setAttribute('aria-label', text(id));
   }
   search.placeholder = text('search');
-  $('#sort').setAttribute('aria-label', text('sort'));
-  for (const option of $('#sort').options) option.textContent = text(option.value);
   strip.setAttribute('aria-label', text('cards'));
   [...strip.children].forEach((button, i) => button.setAttribute('aria-label', text('print') + (i + 1)));
   $('#total').textContent = '(' + entries.length + ')';
@@ -257,7 +250,12 @@ function showDetail() {
     return;
   }
   $('#number').textContent = entry.id + '　' + text(entry.category) + (addedDate(entry) ? '　' + dateLabel(addedDate(entry)) : '');
-  if (entry.study && !reducedMotion.matches) {
+  const interactive = entry.id === 'C01' && !reducedMotion.matches;
+  $('#study-preview').hidden = !interactive;
+  $('#art').hidden = interactive;
+  if (interactive) {
+    expand(strip.children[3]);
+  } else if (entry.study && !reducedMotion.matches) {
     const study = new Image();
     study.src = 'studies/' + entry.study + '.svg';
     study.alt = entry.name;
@@ -300,7 +298,6 @@ function bindControls() {
   $('#grid').onclick = () => { list = false; renderResults(); };
   $('#list').onclick = () => { list = true; renderResults(); };
   search.oninput = renderResults;
-  $('#sort').onchange = event => { sort = event.target.value; renderResults(); };
   document.addEventListener('click', event => {
     const a = event.target.closest('a[href^="#"]');
     if (!a || a.hash === '#top' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -343,12 +340,13 @@ async function loadFile(path) {
 
 async function init() {
   buildStrip();
-  const [finds, homepages, portfolios, maps] = await Promise.all([
+  const [finds, homepages, portfolios, maps, datesJSON] = await Promise.all([
     loadFile('collections/finds.json'), loadFile('collections/homepages.md'),
-    loadFile('collections/portfolios.md'), loadFile('maps.svg')
+    loadFile('collections/portfolios.md'), loadFile('maps.svg'), loadFile('collections/dates.json')
   ]);
   drawings = new DOMParser().parseFromString(maps, 'image/svg+xml');
-  entries = [...JSON.parse(finds), ...readCollection(homepages, 'homepages'), ...readCollection(portfolios, 'portfolios')];
+  const dates = JSON.parse(datesJSON);
+  entries = [...JSON.parse(finds), ...readCollection(homepages, 'homepages', dates), ...readCollection(portfolios, 'portfolios', dates)];
   bindControls();
   renderIndex();
   showDetail();

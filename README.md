@@ -47,7 +47,7 @@ For a longer entry, copy the [note template](notes/template.md) and link it from
 
 The site reads the two bilingual Markdown tables above and [finds.json](collections/finds.json) directly. An issue stays in the inbox until someone adds it to the index.
 
-The website groups entries by their `dateAdded` (YYYY-MM-DD, collection date), newest first by default; the date sort control also supports oldest first. Earlier entries without a recorded date remain in the original collection group. Category and search filters continue to apply within each date.
+The website is a chronological archive, newest collection date first (YYYY-MM-DD, Asia/Shanghai). Each JSON find has a `dateAdded`; the dates for the bilingual Markdown tables are recorded by stable ID in [dates.json](collections/dates.json). The initial 73 references entered the index on 2026-12-26, as recorded in the first commit. Category and search filters apply within the date groups. Add an explicit collection date for every new entry. The expanding-cards interaction is available inside C01, rather than occupying the archive landing page.
 
 For a new find, prepend an object with a unique C number, a name, a category (`motion`, `tools`, `homepages` or `portfolios`) and a public HTTPS URL. Add `dateAdded` for the actual collection date, `en` and `zh` for observations, `via` and `credit` for the person who shared it, and `note` for the filename in `notes/` without its extension. For an original SVG demo, set `study` to its filename in `studies/` without the extension. A matching symbol in [maps.svg](maps.svg) supplies an optional drawing. The site uses a default print until you draw one.
 

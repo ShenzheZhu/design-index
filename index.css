@@ -34,8 +34,8 @@ header, nav, figcaption, footer, .controls, .filters, .tools, .search, .detail-b
   align-items: center;
   justify-content: space-between;
 }
-header { padding: var(--edge) 0 3.6vw; align-items: start; }
-h1 { font-size: 7.6vw; line-height: .84; letter-spacing: -.058em; margin-left: -.067em; }
+header { padding: var(--edge) 0 clamp(24px, 3.1vw, 56px); align-items: start; }
+h1 { font-size: clamp(40px, 5.3vw, 76px); line-height: .84; letter-spacing: -.058em; margin-left: -.067em; }
 h1 sup { display: inline-block; vertical-align: top; font-size: .225em; margin: .14em 0 0 .42em; letter-spacing: -.05em; }
 figcaption a:last-child, footer span { color: var(--gray); }
 nav { gap: 2.3vw; margin-top: calc(.24em - 12px); }
@@ -90,25 +90,13 @@ nav > *, figcaption a, footer a { padding: 12px 0; }
 #strip button:nth-child(6) { margin-top: .9%; }
 #strip button:nth-child(7) { margin-top: 3.1%; }
 figcaption, footer { font-size: 14px; }
-.controls { margin: clamp(26px, 4.35vw, 90px) 0 12px; }
+.controls { margin: 0 0 22px; }
 .filters { gap: clamp(16px, 2.1vw, 46px); }
 .filters button, .tools button { color: var(--gray); height: 44px; }
 .filters button { font-size: clamp(16px, 1.4vw, 24px); letter-spacing: -.04em; }
 .filters sup { font-size: .6em; margin-left: .26em; letter-spacing: -.01em; }
 button[aria-pressed="true"], .tools button[aria-pressed="true"] { color: #101010; }
 .tools { margin-right: -10px; }
-#sort {
-  flex: 0 0 auto;
-  border: 0;
-  color: var(--gray);
-  background: transparent;
-  font: inherit;
-  letter-spacing: inherit;
-  padding: 8px 0;
-  margin-right: clamp(10px, 1.2vw, 24px);
-  cursor: pointer;
-}
-#sort:hover, #sort:focus { color: #111; }
 .tools button, .arrows button { width: 44px; display: grid; place-items: center; }
 .tools svg { width: 19px; height: 19px; flex-shrink: 0; }
 .search { height: 40px; gap: 7px; margin-right: 2.25vw; color: var(--gray); }
@@ -127,15 +115,12 @@ input::placeholder { color: var(--gray); opacity: 1; }
   grid-column: 1 / -1;
   display: flex;
   align-items: baseline;
-  gap: .55em;
-  margin-top: clamp(16px, 2vw, 36px);
-  margin-bottom: calc(-.6 * var(--gutter));
+  margin-top: clamp(24px, 3vw, 48px);
+  margin-bottom: calc(-.55 * var(--gutter));
   font-variant-numeric: tabular-nums;
 }
 #entries > .date-group:first-child { margin-top: 0; }
-.date-group h3 { margin: 0; font-size: clamp(16px, 1.65vw, 25px); font-weight: 500; letter-spacing: -.035em; }
-.date-count { color: var(--gray); font-size: 12px; }
-[lang="zh"] .date-group h3 { letter-spacing: 0; }
+.date-group h2 { margin: 0; font-size: clamp(15px, 1.4vw, 21px); font-weight: 500; line-height: 1.25; letter-spacing: -.025em; }
 #entries a { display: grid; grid-template-columns: 1fr auto; gap: 9px; align-items: start; }
 .map, #art { display: grid; place-items: center; background: var(--paper); overflow: hidden; }
 .map { grid-column: 1 / -1; aspect-ratio: 1.48; width: 100%; }
@@ -187,7 +172,7 @@ h2 { margin: .56em 0 .3em; font-size: clamp(28px, 3.3vw, 46px); line-height: 1.0
 }
 @media (max-width: 760px) {
   header { flex-direction: column; padding: 22px 0; gap: 10px; }
-  h1 { font-size: 13.5vw; }
+  h1 { font-size: clamp(36px, 9vw, 52px); }
   h1 sup { font-size: max(.24em, 13px); margin-top: .15em; }
   nav { margin: 0; gap: 6vw; }
   #strip button { height: 36cqw; }
@@ -201,13 +186,13 @@ h2 { margin: .56em 0 .3em; font-size: clamp(28px, 3.3vw, 46px); line-height: 1.0
     background-size: 2.25cqw 2.25cqw;
   }
   figcaption, footer { font-size: 12px; }
-  .controls { margin: 20px 0 8px; display: block; }
+  .controls { margin: 0 0 16px; display: block; }
   .filters { gap: 0; }
   .filters button { font-size: clamp(14px, 3.65vw, 19px); }
   .tools { gap: 0; }
   .search, .search input { flex: 1; min-width: 0; }
-  #sort { font-size: 13px; }
-  #entries { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
+  #entries { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 24px; }
+  #entries > .date-group { margin-bottom: -12px; }
   #entries a { gap: 6px; }
   .map svg { width: 87%; }
   .id { font-size: 11px; }
@@ -230,4 +215,5 @@ h2 { margin: .56em 0 .3em; font-size: clamp(28px, 3.3vw, 46px); line-height: 1.0
   #strip button, .map svg { transition: none; }
 }
 
-[hidden] { display: none; }
+#study-preview { margin: 0 0 6px; }
+#study-preview[hidden], #art[hidden], [hidden] { display: none; }
