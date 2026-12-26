@@ -11,8 +11,11 @@ const copy = {
   cards: ['Expanding cards', '卡片展开'],
   after: ['After Eduard Bodak ↗', '灵感来自 Eduard Bodak ↗'],
   back: ['Back to top ↑', '回到顶部 ↑'],
-  maps: ['The drawings interpret layouts as they appeared when collected. Follow each link to see the original.',
-    '小图记录收录时的版式，点开条目可以访问原作。'],
+  maps: ['Screenshots are reduced reference previews of the source pages. Layout sketches and original studies are labeled. All original works belong to their respective creators.',
+    '截图是原作页面的缩略参考；版式示意和原创实验单独标注。原作权利归各自创作者所有。'],
+  screenshot: ['Source screenshot', '原作截图'],
+  sketch: ['Layout sketch', '版式示意'],
+  originalStudy: ['Original study', '原创实验'],
   close: ['Close ×', '关闭 ×'],
   all: ['All', '全部'],
   homepages: ['Homepages', '个人主页'],
@@ -41,6 +44,7 @@ search.value = params.get('q') || '';
 let entries = [];
 let results = [];
 let drawings;
+let previews = {};
 
 function text(key) {
   return copy[key][zh ? 1 : 0];
@@ -127,11 +131,28 @@ function observation(entry) {
   return (zh ? entry.zh : entry.en) || entry.en || entry.zh || '';
 }
 
+function sourcePreview(entry, lazy = false) {
+  const preview = previews[entry.id];
+  if (!preview) return null;
+  const img = new Image();
+  img.src = preview.file;
+  img.alt = lazy ? '' : entry.name + ' · ' + text('screenshot');
+  img.decoding = 'async';
+  if (lazy) img.loading = 'lazy';
+  img.className = 'source-preview';
+  return img;
+}
+
 function renderCard(entry) {
   const li = node('li');
   const a = link('#' + entry.id);
-  const map = node('span', '', 'map');
-  map.append(drawing(entry.id));
+  const shot = sourcePreview(entry, true);
+  const map = node('span', '', shot ? 'map screenshot' : 'map sketch');
+  if (shot) {
+    map.append(shot);
+  } else {
+    map.append(drawing(entry.id), node('span', text(entry.study ? 'originalStudy' : 'sketch'), 'preview-note'));
+  }
   a.append(map, node('span', entry.name, 'title'), node('span', entry.id, 'id'));
   if (list) a.append(node('span', observation(entry), 'summary'));
   li.append(a);
@@ -262,7 +283,7 @@ function showDetail() {
     study.className = entry.study;
     $('#art').replaceChildren(study);
   } else {
-    $('#art').replaceChildren(drawing(entry.id));
+    $('#art').replaceChildren(sourcePreview(entry) || drawing(entry.id));
   }
   $('#name').textContent = entry.name;
   $('#observation').textContent = observation(entry);
@@ -340,12 +361,14 @@ async function loadFile(path) {
 
 async function init() {
   buildStrip();
-  const [finds, homepages, portfolios, maps, datesJSON] = await Promise.all([
+  const [finds, homepages, portfolios, maps, datesJSON, previewsJSON] = await Promise.all([
     loadFile('collections/finds.json'), loadFile('collections/homepages.md'),
-    loadFile('collections/portfolios.md'), loadFile('maps.svg'), loadFile('collections/dates.json')
+    loadFile('collections/portfolios.md'), loadFile('maps.svg'), loadFile('collections/dates.json'),
+    loadFile('collections/previews.json')
   ]);
   drawings = new DOMParser().parseFromString(maps, 'image/svg+xml');
   const dates = JSON.parse(datesJSON);
+  previews = JSON.parse(previewsJSON);
   entries = [...JSON.parse(finds), ...readCollection(homepages, 'homepages', dates), ...readCollection(portfolios, 'portfolios', dates)];
   bindControls();
   renderIndex();
