@@ -97,6 +97,18 @@ figcaption, footer { font-size: 14px; }
 .filters sup { font-size: .6em; margin-left: .26em; letter-spacing: -.01em; }
 button[aria-pressed="true"], .tools button[aria-pressed="true"] { color: #101010; }
 .tools { margin-right: -10px; }
+#sort {
+  flex: 0 0 auto;
+  border: 0;
+  color: var(--gray);
+  background: transparent;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 8px 0;
+  margin-right: clamp(10px, 1.2vw, 24px);
+  cursor: pointer;
+}
+#sort:hover, #sort:focus { color: #111; }
 .tools button, .arrows button { width: 44px; display: grid; place-items: center; }
 .tools svg { width: 19px; height: 19px; flex-shrink: 0; }
 .search { height: 40px; gap: 7px; margin-right: 2.25vw; color: var(--gray); }
@@ -193,7 +205,8 @@ h2 { margin: .56em 0 .3em; font-size: clamp(28px, 3.3vw, 46px); line-height: 1.0
   .filters { gap: 0; }
   .filters button { font-size: clamp(14px, 3.65vw, 19px); }
   .tools { gap: 0; }
-  .search, .search input { flex: 1; }
+  .search, .search input { flex: 1; min-width: 0; }
+  #sort { font-size: 13px; }
   #entries { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 26px; }
   #entries a { gap: 6px; }
   .map svg { width: 87%; }

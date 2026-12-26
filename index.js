@@ -30,6 +30,9 @@ const copy = {
   clear: ['Clear filters', '清除筛选'],
   empty: ['No matches.', '没有匹配的条目。'],
   earlier: ['Earlier collection', '早期收藏'],
+  sort: ['Sort by collection date', '按收录日期排序'],
+  newest: ['Newest first', '最新优先'],
+  oldest: ['Oldest first', '最早优先'],
   error: ['Could not load the index.', '暂时无法加载索引。'],
   print: ['Expand print ', '展开图案 ']
 };
@@ -37,6 +40,7 @@ const categories = ['all', 'homepages', 'portfolios', 'motion', 'tools'];
 let zh = params.get('lang') === 'zh';
 let category = categories.includes(params.get('category')) ? params.get('category') : 'all';
 let list = params.get('view') === 'list';
+let sort = params.get('sort') === 'oldest' ? 'oldest' : 'newest';
 search.value = params.get('q') || '';
 let entries = [];
 let results = [];
@@ -173,7 +177,12 @@ function renderResults() {
     const haystack = [entry.id, entry.name, entry.url, entry.en, entry.zh, entry.credit, entry.via, addedDate(entry), dateLabel(addedDate(entry)),
       ...copy[entry.category]].join(' ').toLowerCase();
     return words.every(word => haystack.includes(word));
-  }).sort((a, b) => addedDate(b).localeCompare(addedDate(a)));
+  }).sort((a, b) => {
+    const aDate = addedDate(a), bDate = addedDate(b);
+    if (!aDate || !bDate) return Number(!aDate) - Number(!bDate);
+    return sort === 'oldest' ? aDate.localeCompare(bDate) : bDate.localeCompare(aDate);
+  });
+  $('#sort').value = sort;
   $('#entries').classList.toggle('list', list);
   $('#grid').setAttribute('aria-pressed', !list);
   $('#list').setAttribute('aria-pressed', list);
@@ -195,7 +204,7 @@ function renderResults() {
   }
   for (const [key, value] of Object.entries({
     q: search.value.trim(), category: category !== 'all' && category,
-    view: list && 'list', lang: zh && 'zh'
+    view: list && 'list', lang: zh && 'zh', sort: sort === 'oldest' && 'oldest'
   })) {
     if (value) params.set(key, value);
     else params.delete(key);
@@ -213,6 +222,8 @@ function renderIndex() {
     $('#' + id).setAttribute('aria-label', text(id));
   }
   search.placeholder = text('search');
+  $('#sort').setAttribute('aria-label', text('sort'));
+  for (const option of $('#sort').options) option.textContent = text(option.value);
   strip.setAttribute('aria-label', text('cards'));
   [...strip.children].forEach((button, i) => button.setAttribute('aria-label', text('print') + (i + 1)));
   $('#total').textContent = '(' + entries.length + ')';
@@ -289,6 +300,7 @@ function bindControls() {
   $('#grid').onclick = () => { list = false; renderResults(); };
   $('#list').onclick = () => { list = true; renderResults(); };
   search.oninput = renderResults;
+  $('#sort').onchange = event => { sort = event.target.value; renderResults(); };
   document.addEventListener('click', event => {
     const a = event.target.closest('a[href^="#"]');
     if (!a || a.hash === '#top' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
