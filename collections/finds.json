@@ -13,7 +13,34 @@
     "related": [
       "C02",
       "A18"
-    ]
+    ],
+    "disciplines": [
+      "web-design",
+      "interaction-motion",
+      "graphic-branding"
+    ],
+    "formats": [
+      "website",
+      "interactive-demo"
+    ],
+    "styles": [
+      "playful",
+      "typographic"
+    ],
+    "resourceTypes": [
+      "editorial"
+    ],
+    "facets": {
+      "site-type": [
+        "experimental"
+      ],
+      "graphic-type": [
+        "poster"
+      ],
+      "type": [
+        "oversized"
+      ]
+    }
   },
   {
     "id": "C10",
@@ -28,7 +55,28 @@
     "dateAdded": "2026-12-26",
     "related": [
       "A15"
-    ]
+    ],
+    "disciplines": [
+      "tools-knowledge",
+      "product-ui-ux"
+    ],
+    "formats": [
+      "website",
+      "resource"
+    ],
+    "styles": [],
+    "resourceTypes": [
+      "directory"
+    ],
+    "facets": {
+      "resource-kind": [
+        "design-system",
+        "documentation"
+      ],
+      "component": [
+        "combobox"
+      ]
+    }
   },
   {
     "id": "C09",
@@ -44,7 +92,34 @@
     "related": [
       "C01",
       "C04"
-    ]
+    ],
+    "disciplines": [
+      "tools-knowledge",
+      "product-ui-ux",
+      "interaction-motion"
+    ],
+    "formats": [
+      "website",
+      "resource"
+    ],
+    "styles": [],
+    "resourceTypes": [
+      "editorial"
+    ],
+    "facets": {
+      "resource-kind": [
+        "design-tool"
+      ],
+      "component": [
+        "slider"
+      ],
+      "feedback": [
+        "preview"
+      ],
+      "transition": [
+        "spring"
+      ]
+    }
   },
   {
     "id": "C08",
@@ -60,7 +135,41 @@
     "related": [
       "A18",
       "B35"
-    ]
+    ],
+    "disciplines": [
+      "web-design",
+      "typography-editorial"
+    ],
+    "formats": [
+      "website",
+      "archive"
+    ],
+    "styles": [
+      "editorial",
+      "monochrome"
+    ],
+    "resourceTypes": [
+      "creator"
+    ],
+    "facets": {
+      "site-type": [
+        "archive"
+      ],
+      "navigation": [
+        "directory"
+      ],
+      "layout": [
+        "index"
+      ],
+      "graphic-type": [
+        "publication"
+      ]
+    },
+    "originalDate": {
+      "year": 2023,
+      "kind": "launch",
+      "source": "https://longnow.org/ideas/the-lasting-whole-earth-catalog/"
+    }
   },
   {
     "id": "C07",
@@ -76,7 +185,33 @@
     "related": [
       "A04",
       "A08"
-    ]
+    ],
+    "disciplines": [
+      "web-design",
+      "typography-editorial"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "typographic",
+      "minimalism"
+    ],
+    "resourceTypes": [
+      "editorial"
+    ],
+    "facets": {
+      "site-type": [
+        "studio"
+      ],
+      "type": [
+        "monospace",
+        "oversized"
+      ],
+      "layout": [
+        "scale"
+      ]
+    }
   },
   {
     "id": "C06",
@@ -92,7 +227,39 @@
     "related": [
       "A14",
       "A18"
-    ]
+    ],
+    "disciplines": [
+      "web-design",
+      "product-ui-ux"
+    ],
+    "formats": [
+      "website",
+      "archive"
+    ],
+    "styles": [
+      "editorial"
+    ],
+    "resourceTypes": [
+      "creator"
+    ],
+    "facets": {
+      "site-type": [
+        "archive"
+      ],
+      "layout": [
+        "grid"
+      ],
+      "navigation": [
+        "filters",
+        "random"
+      ],
+      "component": [
+        "slider"
+      ],
+      "flow": [
+        "browse"
+      ]
+    }
   },
   {
     "id": "C05",
@@ -109,7 +276,41 @@
       "A07",
       "C04"
     ],
-    "note": "exhibition-format"
+    "note": "exhibition-format",
+    "disciplines": [
+      "typography-editorial",
+      "tools-knowledge",
+      "product-ui-ux"
+    ],
+    "formats": [
+      "website",
+      "app"
+    ],
+    "styles": [
+      "editorial"
+    ],
+    "resourceTypes": [
+      "studio"
+    ],
+    "facets": {
+      "graphic-type": [
+        "publication"
+      ],
+      "feedback": [
+        "preview"
+      ],
+      "resource-kind": [
+        "design-tool"
+      ],
+      "flow": [
+        "create"
+      ]
+    },
+    "originalDate": {
+      "year": 2021,
+      "kind": "project",
+      "source": "https://f451.studio/projects/exhibition-format-editor"
+    }
   },
   {
     "id": "C04",
@@ -125,7 +326,42 @@
     "related": [
       "C02"
     ],
-    "note": "letterform-ghost"
+    "note": "letterform-ghost",
+    "disciplines": [
+      "typography-editorial",
+      "tools-knowledge",
+      "product-ui-ux"
+    ],
+    "formats": [
+      "website",
+      "interactive-demo"
+    ],
+    "styles": [
+      "experimental"
+    ],
+    "resourceTypes": [
+      "research"
+    ],
+    "facets": {
+      "type": [
+        "modular"
+      ],
+      "layout": [
+        "grid"
+      ],
+      "feedback": [
+        "undo",
+        "preview"
+      ],
+      "resource-kind": [
+        "design-tool"
+      ]
+    },
+    "originalDate": {
+      "year": 2026,
+      "kind": "version",
+      "source": "https://www.ritsumei.ac.jp/~haimes/apps/type-experimenter/"
+    }
   },
   {
     "id": "C03",
@@ -138,7 +374,36 @@
     "credit": "Geode",
     "note": "scroll-index",
     "study": "scroll-index",
-    "dateAdded": "2026-12-26"
+    "dateAdded": "2026-12-26",
+    "disciplines": [
+      "web-design",
+      "interaction-motion"
+    ],
+    "formats": [
+      "website",
+      "study"
+    ],
+    "styles": [],
+    "resourceTypes": [
+      "community"
+    ],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "trigger": [
+        "scroll"
+      ],
+      "transition": [
+        "translate"
+      ],
+      "feedback": [
+        "state"
+      ],
+      "navigation": [
+        "scroll"
+      ]
+    }
   },
   {
     "id": "C02",
@@ -151,7 +416,32 @@
     "credit": "HiHi小壮",
     "note": "print-effects",
     "study": "print-effects",
-    "dateAdded": "2026-12-26"
+    "dateAdded": "2026-12-26",
+    "disciplines": [
+      "tools-knowledge",
+      "graphic-branding"
+    ],
+    "formats": [
+      "website",
+      "app",
+      "study"
+    ],
+    "styles": [
+      "experimental"
+    ],
+    "resourceTypes": [
+      "community"
+    ],
+    "facets": {
+      "resource-kind": [
+        "design-tool"
+      ],
+      "technique": [
+        "cyanotype",
+        "risograph",
+        "ascii"
+      ]
+    }
   },
   {
     "id": "C01",
@@ -164,6 +454,30 @@
     "credit": "血宝石",
     "note": "width-exchange",
     "study": "width-exchange",
-    "dateAdded": "2026-12-26"
+    "dateAdded": "2026-12-26",
+    "disciplines": [
+      "interaction-motion",
+      "product-ui-ux"
+    ],
+    "formats": [
+      "interactive-demo",
+      "study"
+    ],
+    "styles": [],
+    "resourceTypes": [
+      "community"
+    ],
+    "facets": {
+      "component": [
+        "carousel"
+      ],
+      "trigger": [
+        "hover"
+      ],
+      "transition": [
+        "resize",
+        "mask"
+      ]
+    }
   }
 ]

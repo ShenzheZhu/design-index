@@ -6,8 +6,8 @@
   <title>Design Index</title>
   <meta name="description" content="A visual index of personal websites, portfolio layouts, interaction studies and tools.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23d4f64b'/%3E%3Cpath d='M16 2v28M2 16h28M6 6l20 20M6 26L26 6' stroke='black' stroke-width='4'/%3E%3C/svg%3E">
-  <link rel="stylesheet" href="index.css">
-  <script defer src="index.js"></script>
+  <link rel="stylesheet" href="index.css?v=taxonomy-1">
+  <script defer src="index.js?v=taxonomy-1"></script>
 </head>
 <body>
   <header>
@@ -20,7 +20,12 @@
   </header>
   <main>
     <div class="controls">
-      <div class="filters" role="group" aria-label="Categories"></div>
+      <div class="filters" role="group" aria-label="Filters">
+        <button data-panel="category" aria-expanded="false" aria-controls="filter-panel">Category</button>
+        <button data-panel="style" aria-expanded="false" aria-controls="filter-panel">Style</button>
+        <button data-panel="more" aria-expanded="false" aria-controls="filter-panel">More</button>
+        <button id="timeline" aria-pressed="false">Timeline</button>
+      </div>
       <div class="tools">
         <label class="search">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="7.3"/><path d="m15.5 15.5 6 6"/></svg>
@@ -30,6 +35,8 @@
         <button id="list" aria-label="List" aria-pressed="false"><svg viewBox="0 0 20 20" aria-hidden="true" fill="currentColor"><path d="M0 2h20v2H0zM0 9h20v2H0zM0 16h20v2H0z"/></svg></button>
       </div>
     </div>
+    <section id="filter-panel" aria-label="Filter options" hidden></section>
+    <div id="timeline-summary" hidden></div>
     <p id="result" role="status"></p>
     <ul id="entries"></ul>
     <noscript><a href="https://github.com/ShenzheZhu/design-index">Browse the collection on GitHub ↗</a></noscript>
@@ -53,6 +60,7 @@
     </figure>
     <h2 id="name"></h2>
     <p id="observation"></p>
+    <div id="details-meta"></div>
     <div class="detail-bar">
       <div id="sources"></div>
       <div class="arrows"><button id="previous" aria-label="Previous">←</button><button id="next" aria-label="Next">→</button></div>

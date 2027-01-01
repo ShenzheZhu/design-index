@@ -1,0 +1,1272 @@
+{
+  "version": 1,
+  "disciplines": {
+    "web-design": [
+      "Web Design",
+      "网站设计"
+    ],
+    "product-ui-ux": [
+      "Product UI/UX",
+      "产品 UI/UX"
+    ],
+    "interaction-motion": [
+      "Interaction & Motion",
+      "交互与动效"
+    ],
+    "ai-native-design": [
+      "AI-native Design",
+      "AI 原生设计"
+    ],
+    "graphic-branding": [
+      "Graphic & Branding",
+      "平面与视觉识别"
+    ],
+    "typography-editorial": [
+      "Typography & Editorial",
+      "字体与编辑设计"
+    ],
+    "illustration-art": [
+      "Illustration & Art",
+      "插画与艺术"
+    ],
+    "photography-film": [
+      "Photography & Film",
+      "摄影与电影"
+    ],
+    "fashion-textiles": [
+      "Fashion & Textiles",
+      "时尚与面料"
+    ],
+    "architecture-spatial": [
+      "Architecture & Spatial",
+      "建筑与空间"
+    ],
+    "industrial-object": [
+      "Industrial & Object",
+      "工业与物件"
+    ],
+    "creative-coding": [
+      "Creative Coding",
+      "创意编程"
+    ],
+    "tools-knowledge": [
+      "Tools & Knowledge",
+      "工具与知识"
+    ]
+  },
+  "styles": {
+    "editorial": [
+      "Editorial",
+      "编辑风格"
+    ],
+    "typographic": [
+      "Typographic",
+      "字体主导"
+    ],
+    "minimalism": [
+      "Minimalism",
+      "极简"
+    ],
+    "monochrome": [
+      "Monochrome",
+      "单色"
+    ],
+    "collage": [
+      "Collage",
+      "拼贴"
+    ],
+    "playful": [
+      "Playful",
+      "趣味"
+    ],
+    "experimental": [
+      "Experimental",
+      "实验性"
+    ],
+    "retro": [
+      "Retro",
+      "复古"
+    ],
+    "postmodern": [
+      "Postmodern",
+      "后现代"
+    ],
+    "brutalism": [
+      "Brutalism",
+      "粗野主义"
+    ],
+    "swiss": [
+      "Swiss",
+      "瑞士风格"
+    ],
+    "organic": [
+      "Organic",
+      "有机"
+    ],
+    "futurism": [
+      "Futurism",
+      "未来主义"
+    ],
+    "y2k": [
+      "Y2K",
+      "千禧风"
+    ],
+    "bauhaus": [
+      "Bauhaus",
+      "包豪斯"
+    ],
+    "maximalism": [
+      "Maximalism",
+      "极多主义"
+    ],
+    "modernism": [
+      "Modernism",
+      "现代主义"
+    ],
+    "art-deco": [
+      "Art Deco",
+      "装饰艺术"
+    ],
+    "art-nouveau": [
+      "Art Nouveau",
+      "新艺术"
+    ],
+    "constructivism": [
+      "Constructivism",
+      "构成主义"
+    ],
+    "de-stijl": [
+      "De Stijl",
+      "风格派"
+    ],
+    "memphis": [
+      "Memphis",
+      "孟菲斯"
+    ],
+    "neo-brutalism": [
+      "Neo-brutalism",
+      "新粗野主义"
+    ],
+    "mid-century-modern": [
+      "Mid-century modern",
+      "世纪中期现代主义"
+    ],
+    "scandinavian": [
+      "Scandinavian",
+      "斯堪的纳维亚"
+    ],
+    "japanese-minimalism": [
+      "Japanese minimalism",
+      "日式极简"
+    ],
+    "wabi-sabi": [
+      "Wabi-sabi",
+      "侘寂"
+    ],
+    "arts-crafts": [
+      "Arts & Crafts",
+      "工艺美术"
+    ],
+    "surrealism": [
+      "Surrealism",
+      "超现实主义"
+    ],
+    "dada": [
+      "Dada",
+      "达达主义"
+    ],
+    "pop-art": [
+      "Pop Art",
+      "波普艺术"
+    ],
+    "punk": [
+      "Punk",
+      "朋克"
+    ],
+    "grunge": [
+      "Grunge",
+      "颓废风"
+    ],
+    "deconstructivism": [
+      "Deconstructivism",
+      "解构主义"
+    ],
+    "retro-futurism": [
+      "Retrofuturism",
+      "复古未来主义"
+    ],
+    "cyberpunk": [
+      "Cyberpunk",
+      "赛博朋克"
+    ],
+    "vaporwave": [
+      "Vaporwave",
+      "蒸汽波"
+    ],
+    "skeuomorphism": [
+      "Skeuomorphism",
+      "拟物设计"
+    ],
+    "glassmorphism": [
+      "Glassmorphism",
+      "玻璃拟态"
+    ],
+    "neumorphism": [
+      "Neumorphism",
+      "新拟物"
+    ],
+    "pixel-art": [
+      "Pixel art",
+      "像素艺术"
+    ],
+    "lo-fi": [
+      "Lo-fi",
+      "低保真"
+    ],
+    "high-contrast": [
+      "High contrast",
+      "高反差"
+    ],
+    "folk": [
+      "Folk / vernacular",
+      "民间与本土"
+    ],
+    "geometric": [
+      "Geometric",
+      "几何"
+    ],
+    "naive": [
+      "Naïve",
+      "稚拙"
+    ],
+    "abstract": [
+      "Abstract",
+      "抽象"
+    ],
+    "impressionism": [
+      "Impressionism",
+      "印象主义"
+    ],
+    "expressionism": [
+      "Expressionism",
+      "表现主义"
+    ],
+    "renaissance": [
+      "Renaissance",
+      "文艺复兴"
+    ],
+    "baroque": [
+      "Baroque",
+      "巴洛克"
+    ],
+    "rococo": [
+      "Rococo",
+      "洛可可"
+    ],
+    "conceptual": [
+      "Conceptual",
+      "观念性"
+    ],
+    "photorealism": [
+      "Photorealism",
+      "照片写实"
+    ],
+    "utility": [
+      "Utilitarian",
+      "实用主义"
+    ],
+    "ornamental": [
+      "Ornamental",
+      "装饰性"
+    ],
+    "kinetic": [
+      "Kinetic",
+      "动态艺术"
+    ]
+  },
+  "formats": {
+    "website": [
+      "Website",
+      "网站"
+    ],
+    "app": [
+      "App",
+      "应用"
+    ],
+    "interactive-demo": [
+      "Interactive demo",
+      "交互演示"
+    ],
+    "study": [
+      "Study",
+      "研究或实验"
+    ],
+    "article": [
+      "Article",
+      "文章"
+    ],
+    "book": [
+      "Book",
+      "书籍"
+    ],
+    "poster": [
+      "Poster",
+      "海报"
+    ],
+    "identity": [
+      "Identity",
+      "视觉识别"
+    ],
+    "illustration": [
+      "Illustration",
+      "插画"
+    ],
+    "photography": [
+      "Photograph",
+      "摄影"
+    ],
+    "film": [
+      "Film",
+      "影片"
+    ],
+    "object": [
+      "Object",
+      "物件"
+    ],
+    "exhibition": [
+      "Exhibition",
+      "展览"
+    ],
+    "building": [
+      "Building",
+      "建筑"
+    ],
+    "garment": [
+      "Garment",
+      "服装"
+    ],
+    "font": [
+      "Font",
+      "字体"
+    ],
+    "package": [
+      "Packaging",
+      "包装"
+    ],
+    "archive": [
+      "Archive",
+      "档案"
+    ],
+    "resource": [
+      "Reference resource",
+      "参考资源"
+    ]
+  },
+  "resourceTypes": {
+    "creator": [
+      "Creator portfolio / site",
+      "创作者官网"
+    ],
+    "studio": [
+      "Studio / case study",
+      "工作室与案例"
+    ],
+    "institution": [
+      "Institution / museum archive",
+      "机构与馆藏"
+    ],
+    "editorial": [
+      "Editorial / magazine",
+      "杂志与媒体"
+    ],
+    "publisher": [
+      "Publisher / foundry",
+      "出版与字体厂牌"
+    ],
+    "research": [
+      "Academic / educational",
+      "学术与教育"
+    ],
+    "open-source": [
+      "Open source / demo",
+      "开源与实验"
+    ],
+    "product": [
+      "Product / documentation",
+      "产品与文档"
+    ],
+    "directory": [
+      "Specialist directory",
+      "专业索引"
+    ],
+    "community": [
+      "Community / social",
+      "社区与社交平台"
+    ],
+    "exhibition": [
+      "Exhibition / print",
+      "展览与印刷出版"
+    ]
+  },
+  "groups": {
+    "site-type": {
+      "label": [
+        "Site type",
+        "网站类型"
+      ],
+      "disciplines": [
+        "web-design"
+      ],
+      "values": {
+        "personal": [
+          "Personal",
+          "个人主页"
+        ],
+        "portfolio": [
+          "Portfolio",
+          "作品集"
+        ],
+        "studio": [
+          "Studio",
+          "工作室"
+        ],
+        "archive": [
+          "Archive",
+          "档案"
+        ],
+        "editorial": [
+          "Editorial",
+          "媒体与编辑"
+        ],
+        "museum": [
+          "Museum",
+          "博物馆"
+        ],
+        "commerce": [
+          "Commerce",
+          "电商"
+        ],
+        "brand": [
+          "Brand",
+          "品牌"
+        ],
+        "experimental": [
+          "Experimental",
+          "实验网站"
+        ]
+      }
+    },
+    "layout": {
+      "label": [
+        "Layout",
+        "版式"
+      ],
+      "disciplines": [
+        "web-design",
+        "graphic-branding",
+        "typography-editorial",
+        "product-ui-ux"
+      ],
+      "values": {
+        "grid": [
+          "Grid",
+          "网格"
+        ],
+        "columns": [
+          "Columns",
+          "多栏"
+        ],
+        "asymmetry": [
+          "Asymmetry",
+          "不对称"
+        ],
+        "white-space": [
+          "White space",
+          "留白"
+        ],
+        "index": [
+          "Index",
+          "索引"
+        ],
+        "caption": [
+          "Captions",
+          "图注"
+        ],
+        "scale": [
+          "Scale contrast",
+          "尺度反差"
+        ],
+        "cropping": [
+          "Cropping",
+          "裁切"
+        ],
+        "overlap": [
+          "Overlap",
+          "重叠"
+        ],
+        "baseline": [
+          "Alignment",
+          "对齐"
+        ]
+      }
+    },
+    "navigation": {
+      "label": [
+        "Navigation",
+        "导航"
+      ],
+      "disciplines": [
+        "web-design",
+        "product-ui-ux"
+      ],
+      "values": {
+        "pagination": [
+          "Pagination",
+          "分页"
+        ],
+        "menu": [
+          "Menu",
+          "菜单"
+        ],
+        "filters": [
+          "Filtering",
+          "筛选"
+        ],
+        "directory": [
+          "Directory",
+          "目录"
+        ],
+        "scroll": [
+          "Scroll",
+          "滚动"
+        ],
+        "random": [
+          "Random",
+          "随机浏览"
+        ]
+      }
+    },
+    "platform": {
+      "label": [
+        "Platform",
+        "平台"
+      ],
+      "disciplines": [
+        "product-ui-ux",
+        "ai-native-design"
+      ],
+      "values": {
+        "web": [
+          "Web",
+          "网页"
+        ],
+        "mobile": [
+          "Mobile",
+          "移动端"
+        ],
+        "desktop": [
+          "Desktop",
+          "桌面端"
+        ],
+        "wearable": [
+          "Wearable",
+          "可穿戴"
+        ]
+      }
+    },
+    "component": {
+      "label": [
+        "Component",
+        "组件"
+      ],
+      "disciplines": [
+        "product-ui-ux",
+        "interaction-motion"
+      ],
+      "values": {
+        "carousel": [
+          "Carousel",
+          "轮播"
+        ],
+        "combobox": [
+          "Combobox",
+          "组合框"
+        ],
+        "slider": [
+          "Slider",
+          "滑杆"
+        ],
+        "tabs": [
+          "Tabs",
+          "标签页"
+        ],
+        "toolbar": [
+          "Toolbar",
+          "工具栏"
+        ],
+        "canvas": [
+          "Canvas",
+          "画布"
+        ],
+        "dialog": [
+          "Dialog",
+          "弹窗"
+        ],
+        "search": [
+          "Search",
+          "搜索"
+        ]
+      }
+    },
+    "flow": {
+      "label": [
+        "User flow",
+        "用户流程"
+      ],
+      "disciplines": [
+        "product-ui-ux",
+        "ai-native-design"
+      ],
+      "values": {
+        "onboarding": [
+          "Onboarding",
+          "引导"
+        ],
+        "browse": [
+          "Browse & discover",
+          "浏览与发现"
+        ],
+        "editing": [
+          "Editing",
+          "编辑"
+        ],
+        "create": [
+          "Create",
+          "创建"
+        ],
+        "collaboration": [
+          "Collaboration",
+          "协作"
+        ],
+        "checkout": [
+          "Checkout",
+          "结账"
+        ],
+        "recovery": [
+          "Error recovery",
+          "错误恢复"
+        ]
+      }
+    },
+    "feedback": {
+      "label": [
+        "Feedback",
+        "反馈"
+      ],
+      "disciplines": [
+        "product-ui-ux",
+        "interaction-motion",
+        "ai-native-design"
+      ],
+      "values": {
+        "undo": [
+          "Undo",
+          "撤销"
+        ],
+        "preview": [
+          "Live preview",
+          "实时预览"
+        ],
+        "progress": [
+          "Progress",
+          "进度"
+        ],
+        "state": [
+          "State indication",
+          "状态提示"
+        ],
+        "confirmation": [
+          "Confirmation",
+          "确认"
+        ],
+        "error": [
+          "Error",
+          "错误反馈"
+        ]
+      }
+    },
+    "trigger": {
+      "label": [
+        "Trigger",
+        "触发方式"
+      ],
+      "disciplines": [
+        "interaction-motion",
+        "creative-coding"
+      ],
+      "values": {
+        "hover": [
+          "Hover",
+          "悬停"
+        ],
+        "scroll": [
+          "Scroll",
+          "滚动"
+        ],
+        "tap": [
+          "Tap",
+          "点击"
+        ],
+        "drag": [
+          "Drag",
+          "拖动"
+        ],
+        "gesture": [
+          "Gesture",
+          "手势"
+        ],
+        "keyboard": [
+          "Keyboard",
+          "键盘"
+        ],
+        "audio": [
+          "Audio input",
+          "音频输入"
+        ]
+      }
+    },
+    "transition": {
+      "label": [
+        "Transition",
+        "变化方式"
+      ],
+      "disciplines": [
+        "interaction-motion",
+        "creative-coding"
+      ],
+      "values": {
+        "resize": [
+          "Resize",
+          "尺寸变化"
+        ],
+        "mask": [
+          "Mask",
+          "裁切遮罩"
+        ],
+        "translate": [
+          "Translate",
+          "位移"
+        ],
+        "morph": [
+          "Morph",
+          "形变"
+        ],
+        "spring": [
+          "Spring",
+          "弹簧"
+        ],
+        "fade": [
+          "Fade",
+          "渐变"
+        ],
+        "parallax": [
+          "Parallax",
+          "视差"
+        ]
+      }
+    },
+    "modality": {
+      "label": [
+        "Modality",
+        "交互模态"
+      ],
+      "disciplines": [
+        "ai-native-design"
+      ],
+      "values": {
+        "text": [
+          "Text",
+          "文本"
+        ],
+        "voice": [
+          "Voice",
+          "语音"
+        ],
+        "vision": [
+          "Vision",
+          "视觉"
+        ],
+        "multimodal": [
+          "Multimodal",
+          "多模态"
+        ],
+        "ambient": [
+          "Ambient",
+          "环境感知"
+        ]
+      }
+    },
+    "agent-control": {
+      "label": [
+        "Human control",
+        "人机控制"
+      ],
+      "disciplines": [
+        "ai-native-design"
+      ],
+      "values": {
+        "memory": [
+          "Memory",
+          "记忆"
+        ],
+        "context": [
+          "Context",
+          "上下文"
+        ],
+        "approval": [
+          "Approval",
+          "审批"
+        ],
+        "undo": [
+          "Undo",
+          "撤销"
+        ],
+        "proactive": [
+          "Proactive",
+          "主动服务"
+        ],
+        "multi-agent": [
+          "Multi-agent",
+          "多 Agent"
+        ],
+        "provenance": [
+          "Provenance",
+          "溯源"
+        ],
+        "collaboration": [
+          "Collaboration",
+          "协作"
+        ]
+      }
+    },
+    "graphic-type": {
+      "label": [
+        "Graphic type",
+        "平面类型"
+      ],
+      "disciplines": [
+        "graphic-branding",
+        "typography-editorial"
+      ],
+      "values": {
+        "branding": [
+          "Branding",
+          "品牌"
+        ],
+        "poster": [
+          "Poster",
+          "海报"
+        ],
+        "packaging": [
+          "Packaging",
+          "包装"
+        ],
+        "publication": [
+          "Publication",
+          "出版"
+        ],
+        "signage": [
+          "Signage",
+          "导视"
+        ],
+        "type": [
+          "Type design",
+          "字体设计"
+        ],
+        "book": [
+          "Book",
+          "书籍"
+        ]
+      }
+    },
+    "type": {
+      "label": [
+        "Type treatment",
+        "字体处理"
+      ],
+      "disciplines": [
+        "typography-editorial",
+        "graphic-branding"
+      ],
+      "values": {
+        "monospace": [
+          "Monospace",
+          "等宽"
+        ],
+        "serif": [
+          "Serif",
+          "衬线"
+        ],
+        "sans": [
+          "Sans serif",
+          "无衬线"
+        ],
+        "modular": [
+          "Modular type",
+          "模块字体"
+        ],
+        "variable": [
+          "Variable type",
+          "可变字体"
+        ],
+        "pixel": [
+          "Pixel type",
+          "像素字体"
+        ],
+        "oversized": [
+          "Oversized type",
+          "超大字号"
+        ]
+      }
+    },
+    "medium": {
+      "label": [
+        "Medium / material",
+        "媒介与材料"
+      ],
+      "disciplines": [
+        "graphic-branding",
+        "typography-editorial",
+        "illustration-art",
+        "photography-film",
+        "fashion-textiles",
+        "architecture-spatial",
+        "industrial-object",
+        "creative-coding"
+      ],
+      "values": {
+        "paper": [
+          "Paper",
+          "纸"
+        ],
+        "ink": [
+          "Ink",
+          "墨"
+        ],
+        "textile": [
+          "Textile",
+          "织物"
+        ],
+        "wood": [
+          "Wood",
+          "木材"
+        ],
+        "metal": [
+          "Metal",
+          "金属"
+        ],
+        "glass": [
+          "Glass",
+          "玻璃"
+        ],
+        "ceramic": [
+          "Ceramic",
+          "陶瓷"
+        ],
+        "film": [
+          "Film",
+          "胶片"
+        ],
+        "digital": [
+          "Digital",
+          "数字"
+        ],
+        "3d": [
+          "3D",
+          "三维"
+        ]
+      }
+    },
+    "technique": {
+      "label": [
+        "Technique",
+        "技法"
+      ],
+      "disciplines": [
+        "graphic-branding",
+        "typography-editorial",
+        "illustration-art",
+        "photography-film",
+        "creative-coding",
+        "fashion-textiles",
+        "industrial-object"
+      ],
+      "values": {
+        "collage": [
+          "Collage",
+          "拼贴"
+        ],
+        "risograph": [
+          "Risograph",
+          "孔版印刷"
+        ],
+        "screen-print": [
+          "Screen printing",
+          "丝网印刷"
+        ],
+        "cyanotype": [
+          "Cyanotype",
+          "蓝晒"
+        ],
+        "halftone": [
+          "Halftone",
+          "半色调"
+        ],
+        "ascii": [
+          "ASCII",
+          "ASCII"
+        ],
+        "ai-generated": [
+          "AI-generated",
+          "AI 生成"
+        ],
+        "photomontage": [
+          "Photomontage",
+          "照片蒙太奇"
+        ],
+        "weaving": [
+          "Weaving",
+          "编织"
+        ],
+        "casting": [
+          "Casting",
+          "铸造"
+        ],
+        "parametric": [
+          "Parametric",
+          "参数化"
+        ]
+      }
+    },
+    "framing": {
+      "label": [
+        "Framing / image",
+        "构图与影像"
+      ],
+      "disciplines": [
+        "photography-film",
+        "illustration-art"
+      ],
+      "values": {
+        "portrait": [
+          "Portrait",
+          "肖像"
+        ],
+        "still-life": [
+          "Still life",
+          "静物"
+        ],
+        "panorama": [
+          "Panorama",
+          "全景"
+        ],
+        "negative-space": [
+          "Negative space",
+          "负空间"
+        ],
+        "sequence": [
+          "Sequence",
+          "序列"
+        ],
+        "lighting": [
+          "Lighting",
+          "光线"
+        ]
+      }
+    },
+    "fashion-form": {
+      "label": [
+        "Silhouette / construction",
+        "廓形与工艺"
+      ],
+      "disciplines": [
+        "fashion-textiles"
+      ],
+      "values": {
+        "layering": [
+          "Layering",
+          "叠穿"
+        ],
+        "draping": [
+          "Draping",
+          "垂坠"
+        ],
+        "pleating": [
+          "Pleating",
+          "褶皱"
+        ],
+        "tailoring": [
+          "Tailoring",
+          "剪裁"
+        ],
+        "deconstruction": [
+          "Deconstruction",
+          "解构"
+        ]
+      }
+    },
+    "space": {
+      "label": [
+        "Spatial type",
+        "空间类型"
+      ],
+      "disciplines": [
+        "architecture-spatial",
+        "industrial-object"
+      ],
+      "values": {
+        "exhibition": [
+          "Exhibition",
+          "展览"
+        ],
+        "interior": [
+          "Interior",
+          "室内"
+        ],
+        "public-space": [
+          "Public space",
+          "公共空间"
+        ],
+        "wayfinding": [
+          "Wayfinding",
+          "导视"
+        ],
+        "furniture": [
+          "Furniture",
+          "家具"
+        ],
+        "lighting": [
+          "Lighting",
+          "照明"
+        ],
+        "device": [
+          "Device",
+          "设备"
+        ],
+        "mechanism": [
+          "Mechanism",
+          "机械构造"
+        ]
+      }
+    },
+    "engine": {
+      "label": [
+        "Technology",
+        "技术"
+      ],
+      "disciplines": [
+        "web-design",
+        "creative-coding",
+        "tools-knowledge"
+      ],
+      "values": {
+        "css": [
+          "CSS",
+          "CSS"
+        ],
+        "svg": [
+          "SVG",
+          "SVG"
+        ],
+        "canvas": [
+          "Canvas",
+          "Canvas"
+        ],
+        "webgl": [
+          "WebGL",
+          "WebGL"
+        ],
+        "threejs": [
+          "Three.js",
+          "Three.js"
+        ],
+        "processing": [
+          "Processing",
+          "Processing"
+        ],
+        "generative": [
+          "Generative",
+          "生成式"
+        ]
+      }
+    },
+    "resource-kind": {
+      "label": [
+        "Tool / knowledge type",
+        "工具与知识类型"
+      ],
+      "disciplines": [
+        "tools-knowledge"
+      ],
+      "values": {
+        "design-system": [
+          "Design system",
+          "设计系统"
+        ],
+        "documentation": [
+          "Documentation",
+          "文档"
+        ],
+        "design-tool": [
+          "Design tool",
+          "设计工具"
+        ],
+        "paper": [
+          "Research paper",
+          "论文"
+        ],
+        "archive": [
+          "Archive",
+          "档案"
+        ],
+        "tutorial": [
+          "Tutorial",
+          "教程"
+        ],
+        "case-study": [
+          "Case study",
+          "案例"
+        ]
+      }
+    }
+  },
+  "styleAliases": {
+    "swiss": [
+      "Swiss style",
+      "International Typographic Style",
+      "International Style"
+    ],
+    "y2k": [
+      "Millennium aesthetic"
+    ],
+    "neo-brutalism": [
+      "Neobrutalism"
+    ],
+    "lo-fi": [
+      "Lofi"
+    ],
+    "minimalism": [
+      "Minimalist"
+    ],
+    "typographic": [
+      "Type-led",
+      "Typography-led"
+    ],
+    "retro-futurism": [
+      "Retro-futurism"
+    ],
+    "postmodern": [
+      "Postmodernism"
+    ]
+  }
+}

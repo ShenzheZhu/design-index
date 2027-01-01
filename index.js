@@ -27,7 +27,33 @@ const copy = {
   list: ['List', '列表'],
   previous: ['Previous', '上一条'],
   next: ['Next', '下一条'],
-  filter: ['Categories', '分类'],
+  filter: ['Filters', '筛选'],
+  category: ['Category', '类别'],
+  style: ['Style', '风格'],
+  more: ['More', '更多'],
+  timeline: ['Timeline', '时间线'],
+  timelineNote: ['Chronology of this collection, not a measure of historical popularity.', '时间线反映本收藏中的作品，不代表历史流行度。'],
+  unknownYear: ['Year unknown', '年份待考'],
+  originalDate: ['Original year', '作品年份'],
+  yearFrom: ['From year', '起始年份'],
+  yearTo: ['To year', '结束年份'],
+  oldest: ['Oldest first', '由早到晚'],
+  newest: ['Newest first', '由晚到早'],
+  formats: ['Format', '形式'],
+  resourceTypes: ['Resource type', '来源类型'],
+  creator: ['Creator', '创作者'],
+  styles: ['Style', '风格'],
+  showPool: ['Show full style pool', '查看完整风格词库'],
+  hidePool: ['Show collected styles only', '仅显示已收录风格'],
+  disciplines: ['Category', '类别'],
+  dateSource: ['Date source ↗', '年份来源 ↗'],
+  dateProject: ['Project', '创作'],
+  dateLaunch: ['Launch', '发布'],
+  dateVersion: ['Documented version', '已记录版本'],
+  dateDocumented: ['Documented by', '文献记录于'],
+  matched: ['references', '件参考'],
+  dated: ['dated', '件已考证年代'],
+  unknown: ['undated', '件年份待考'],
   source: ['Original ↗', '原作 ↗'],
   note: ['Notes ↗', '笔记 ↗'],
   clear: ['Clear filters', '清除筛选'],
@@ -37,7 +63,24 @@ const copy = {
 };
 const categories = ['all', 'homepages', 'portfolios', 'motion', 'tools'];
 let zh = params.get('lang') === 'zh';
-let category = categories.includes(params.get('category')) ? params.get('category') : 'all';
+let legacyCategory = categories.includes(params.get('category')) ? params.get('category') : 'all';
+const selected = {};
+for (const [key, param] of Object.entries({disciplines:'discipline',styles:'style',formats:'format',resourceTypes:'resource'})) {
+  selected[key] = new Set(params.getAll(param).flatMap(v => v.split(',')).filter(Boolean));
+}
+for (const token of params.getAll('tag')) {
+  const [group,value] = token.split(':');
+  if (group && value) (selected['tag:'+group] ||= new Set()).add(value);
+}
+let timeline = params.get('timeline') === '1';
+let order = params.get('order') === 'oldest' ? 'oldest' : 'newest';
+if (timeline && !params.has('order')) order = 'oldest';
+let yearFrom = params.get('from') || '', yearTo = params.get('to') || '';
+let creatorFilter = params.get('creator') || '';
+let activePanel = '';
+let showStylePool = false;
+let taxonomy = {};
+const assetVersion = document.currentScript?.src.split('?v=')[1] || 'taxonomy-1';
 let list = params.get('view') === 'list';
 params.delete('sort');
 search.value = params.get('q') || '';
@@ -135,7 +178,7 @@ function sourcePreview(entry, lazy = false) {
   const preview = previews[entry.id];
   if (!preview) return null;
   const img = new Image();
-  img.src = preview.file;
+  img.src = preview.file + '?v=' + encodeURIComponent(assetVersion);
   img.alt = lazy ? '' : entry.name + ' · ' + text('screenshot');
   img.decoding = 'async';
   if (lazy) img.loading = 'lazy';
@@ -159,101 +202,205 @@ function renderCard(entry) {
   return li;
 }
 
-// Dates describe when a reference entered the index, not its release date.
-function addedDate(entry) {
-  return /^\d{4}-\d{2}-\d{2}$/.test(entry.dateAdded || '') ? entry.dateAdded : '';
+// Collection dates remain in the data for maintenance. Browsing uses sourced work dates.
+function originalYear(entry) {
+  const d = entry.originalDate;
+  return d && Number.isInteger(d.year) && d.year > 0 && /^https:\/\//.test(d.source || '') ? d.year : null;
 }
-
-function dateLabel(date) {
-  return date ? date.replaceAll('-', '.') : '';
+function translated(labels, fallback = '') { return labels?.[zh ? 1 : 0] || labels?.[0] || fallback; }
+function facetDef(key) {
+  return key.startsWith('tag:') ? taxonomy.groups?.[key.slice(4)]?.values || {} : taxonomy[key] || {};
 }
-
+function facetValues(entry,key) {
+  return key.startsWith('tag:') ? entry.facets?.[key.slice(4)] || [] : entry[key] || [];
+}
+function label(key,id) { return translated(facetDef(key)[id],id); }
+function hasSelection(key) { return !!selected[key]?.size; }
+function choose(key,id) {
+  const set = selected[key] ||= new Set();
+  if (set.has(id)) set.delete(id); else set.add(id);
+  renderResults();
+  renderPanel();
+  [...$('#filter-panel').querySelectorAll('button[data-facet]')].find(b => b.dataset.facet === key && b.value === id)?.focus();
+}
+function filterButton(key,id,count) {
+  const b = node('button',label(key,id));
+  b.value = id;
+  b.dataset.facet = key;
+  b.setAttribute('aria-pressed', selected[key]?.has(id) || false);
+  b.append(node('sup',String(count)));
+  b.onclick = () => choose(key,id);
+  return b;
+}
+function matchFacet(entry,key) {
+  const set = selected[key];
+  return !set?.size || facetValues(entry,key).some(v => set.has(v));
+}
+function filteredByCategory(entry) {
+  return (legacyCategory === 'all' || entry.category === legacyCategory) && matchFacet(entry,'disciplines');
+}
+function renderChoiceGroup(key,heading,includeEmpty=false) {
+  const section = node('section','','facet-group');
+  const h = node('h3',heading);
+  const options = node('div','','facet-options');
+  const scope = key === 'disciplines' ? entries : entries.filter(filteredByCategory);
+  const defs = facetDef(key);
+  for (const id of Object.keys(defs)) {
+    const count = scope.filter(e => facetValues(e,key).includes(id)).length;
+    if (includeEmpty || count || selected[key]?.has(id)) options.append(filterButton(key,id,count));
+  }
+  if (!options.children.length) return null;
+  section.append(h,options);
+  return section;
+}
+function labeledInput(key,placeholder,value,onInput,kind='search') {
+  const wrapper = node('label','','facet-input');
+  wrapper.append(node('span',text(key)));
+  const input = node('input');
+  input.type = kind;
+  input.placeholder = placeholder;
+  input.value = value;
+  if (kind === 'number') { input.min = '1'; input.max = '2100'; input.inputMode = 'numeric'; }
+  input.oninput = () => { onInput(input.value); renderResults(); };
+  wrapper.append(input);
+  return wrapper;
+}
+function renderPanel() {
+  const panel = $('#filter-panel');
+  panel.hidden = !activePanel;
+  panel.replaceChildren();
+  for (const b of $('.filters').querySelectorAll('[data-panel]')) {
+    b.setAttribute('aria-expanded', String(b.dataset.panel === activePanel));
+  }
+  if (!activePanel) return;
+  if (activePanel === 'category') panel.append(renderChoiceGroup('disciplines',text('category'),true));
+  else if (activePanel === 'style') {
+    const group=renderChoiceGroup('styles',text('style'),showStylePool);
+    if(group)panel.append(group);
+    const toggle=node('button',text(showStylePool?'hidePool':'showPool')+' ('+Object.keys(taxonomy.styles||{}).length+')','style-pool-toggle');
+    toggle.onclick=()=>{showStylePool=!showStylePool;renderPanel();$('#filter-panel .style-pool-toggle')?.focus();};
+    panel.append(toggle);
+  } else {
+    for (const key of ['formats','resourceTypes']) {
+      const group = renderChoiceGroup(key,text(key));
+      if (group) panel.append(group);
+    }
+    const dates = node('section','','facet-group');
+    dates.append(node('h3',text('originalDate')));
+    const fields = node('div','','facet-fields');
+    fields.append(labeledInput('yearFrom','1900',yearFrom,v=>yearFrom=v,'number'),labeledInput('yearTo','2026',yearTo,v=>yearTo=v,'number'),labeledInput('creator','',creatorFilter,v=>creatorFilter=v));
+    dates.append(fields);
+    panel.append(dates);
+    const wanted = selected.disciplines;
+    for (const [id,group] of Object.entries(taxonomy.groups||{})) {
+      const key = 'tag:'+id;
+      if (wanted.size && !group.disciplines.some(d => wanted.has(d)) && !hasSelection(key)) continue;
+      const el = renderChoiceGroup(key,translated(group.label,id));
+      if (el) panel.append(el);
+    }
+  }
+}
+function clearFilters() {
+  for (const s of Object.values(selected)) s.clear();
+  search.value = ''; legacyCategory = 'all'; yearFrom = ''; yearTo = ''; creatorFilter = '';
+  renderResults(); renderPanel();
+}
 function renderDatedCards(items) {
   const groups = new Map();
   for (const entry of items) {
-    const date = addedDate(entry);
-    if (!groups.has(date)) groups.set(date, []);
-    groups.get(date).push(entry);
+    const year = originalYear(entry);
+    if (!groups.has(year)) groups.set(year, []);
+    groups.get(year).push(entry);
   }
-  return Array.from(groups, ([date, group]) => {
-    if (!date) return group.map(renderCard);
+  return Array.from(groups, ([year, group]) => {
     const heading = node('li', '', 'date-group');
-    const time = node('time', dateLabel(date));
-    time.dateTime = date;
     const title = node('h2');
-    title.append(time);
+    if (year) {
+      const time = node('time',String(year)); time.dateTime=String(year); title.append(time);
+    } else title.textContent = text('unknownYear');
     heading.append(title);
-    return [heading, ...group.map(renderCard)];
+    if (timeline && year) {
+      const styles = new Map();
+      group.forEach(e => (e.styles||[]).forEach(v => styles.set(v,(styles.get(v)||0)+1)));
+      if (styles.size) heading.append(node('span',[...styles.keys()].map(k=>label('styles',k)).join(' / '),'year-styles'));
+    }
+    return [heading,...group.map(renderCard)];
   }).flat();
 }
-
 function renderResults() {
   const words = search.value.trim().toLowerCase().split(/\s+/);
   results = entries.filter(entry => {
-    if (category !== 'all' && entry.category !== category) return false;
-    const haystack = [entry.id, entry.name, entry.url, entry.en, entry.zh, entry.credit, entry.via, addedDate(entry), dateLabel(addedDate(entry)),
-      ...copy[entry.category]].join(' ').toLowerCase();
+    if (legacyCategory !== 'all' && entry.category !== legacyCategory) return false;
+    if (!Object.keys(selected).every(key => matchFacet(entry,key))) return false;
+    const yr = originalYear(entry);
+    if ((yearFrom || yearTo) && (!yr || (yearFrom && yr < Number(yearFrom)) || (yearTo && yr > Number(yearTo)))) return false;
+    if (creatorFilter.trim() && !(entry.creator || entry.name).toLowerCase().includes(creatorFilter.trim().toLowerCase())) return false;
+    const facetWords = ['disciplines','styles','formats','resourceTypes',...Object.keys(entry.facets||{}).map(id=>'tag:'+id)].flatMap(key => facetValues(entry,key).flatMap(id=>[id,...(facetDef(key)[id]||[]),...(key==='styles'?taxonomy.styleAliases?.[id]||[]:[])]));
+    const haystack = [entry.id, entry.name, entry.url, entry.en, entry.zh, entry.creator, entry.credit, entry.via, yr, ...(copy[entry.category]||[]), ...facetWords].join(' ').toLowerCase();
     return words.every(word => haystack.includes(word));
-  }).sort((a, b) => {
-    const aDate = addedDate(a), bDate = addedDate(b);
-    if (!aDate || !bDate) return Number(!aDate) - Number(!bDate);
-    return bDate.localeCompare(aDate);
+  }).sort((a,b)=>{
+    const ay=originalYear(a),by=originalYear(b);
+    if (!ay || !by) return Number(!ay)-Number(!by);
+    return order==='oldest' ? ay-by : by-ay;
   });
-  $('#entries').classList.toggle('list', list);
-  $('#grid').setAttribute('aria-pressed', !list);
-  $('#list').setAttribute('aria-pressed', list);
+  $('#entries').classList.toggle('list',list);
+  $('#entries').classList.toggle('timeline',timeline);
+  $('#grid').setAttribute('aria-pressed',!list);
+  $('#list').setAttribute('aria-pressed',list);
+  $('#timeline').setAttribute('aria-pressed',timeline);
   $('#entries').replaceChildren(...renderDatedCards(results));
-  for (const button of $('.filters').children) {
-    button.setAttribute('aria-pressed', button.value === category);
+  for (const b of $('.filters').querySelectorAll('[data-panel]')) {
+    const key={category:'disciplines',style:'styles'}[b.dataset.panel];
+    const count=key?(selected[key]?.size||0):Object.keys(selected).filter(k=>!['disciplines','styles'].includes(k)).reduce((n,k)=>n+selected[k].size,0)+Number(!!yearFrom)+Number(!!yearTo)+Number(!!creatorFilter)+Number(legacyCategory!=='all');
+    b.replaceChildren(document.createTextNode(text(b.dataset.panel)));
+    if(count)b.append(node('sup',String(count)));
+    b.setAttribute('aria-expanded',b.dataset.panel===activePanel);
   }
-  const status = $('#result');
+  const summary=$('#timeline-summary');
+  summary.hidden=!timeline;
+  summary.replaceChildren();
+  if(timeline){
+    const dated=results.filter(originalYear).length;
+    const info=node('span',dated+' '+text('dated')+' · '+(results.length-dated)+' '+text('unknown')+' — '+text('timelineNote'));
+    const sort=node('button',text(order==='oldest'?'oldest':'newest'));
+    sort.onclick=()=>{order=order==='oldest'?'newest':'oldest';renderResults();};
+    summary.append(info,sort);
+  }
+  const status=$('#result');
   status.replaceChildren();
-  if (!results.length) {
-    const reset = node('button', text('clear'));
-    reset.onclick = () => {
-      category = 'all';
-      search.value = '';
-      renderResults();
-      search.focus();
-    };
-    status.append(text('empty'), reset);
+  const active=search.value.trim()||legacyCategory!=='all'||Object.values(selected).some(set=>set.size)||yearFrom||yearTo||creatorFilter;
+  if(active || !results.length){
+    status.append(node('span',results.length+' '+text('matched')));
+    const reset=node('button',text('clear'));
+    reset.onclick=clearFilters;
+    status.append(reset);
   }
-  for (const [key, value] of Object.entries({
-    q: search.value.trim(), category: category !== 'all' && category,
-    view: list && 'list', lang: zh && 'zh'
-  })) {
-    if (value) params.set(key, value);
-    else params.delete(key);
+  if (!results.length) status.append(node('span',text('empty')));
+  for(const [key,value] of Object.entries({q:search.value.trim(),category:legacyCategory!=='all'&&legacyCategory,view:list&&'list',lang:zh&&'zh',timeline:timeline&&'1',order:timeline||order==='oldest'?order:'',from:yearFrom,to:yearTo,creator:creatorFilter})){
+    if(value)params.set(key,value); else params.delete(key);
   }
-  const query = params.toString();
-  history.replaceState(history.state, '', location.pathname + (query ? '?' + query : '') + location.hash);
+  for(const [key,param] of Object.entries({disciplines:'discipline',styles:'style',formats:'format',resourceTypes:'resource'})){
+    params.delete(param); for(const v of selected[key]||[]) params.append(param,v);
+  }
+  params.delete('tag');
+  for(const [key,set] of Object.entries(selected)){if(key.startsWith('tag:'))for(const v of set)params.append('tag',key.slice(4)+':'+v);}
+  const query=params.toString();
+  history.replaceState(history.state,'',location.pathname+(query?'?'+query:'')+location.hash);
 }
-
 function renderIndex() {
-  document.documentElement.lang = zh ? 'zh' : 'en';
-  $('#language').lang = zh ? 'en' : 'zh';
-  $('#language').textContent = zh ? 'EN' : '中文';
-  document.querySelectorAll('[data-copy]').forEach(el => el.textContent = text(el.dataset.copy));
-  for (const id of ['search', 'previous', 'next', 'grid', 'list']) {
-    $('#' + id).setAttribute('aria-label', text(id));
-  }
-  search.placeholder = text('search');
-  strip.setAttribute('aria-label', text('cards'));
-  [...strip.children].forEach((button, i) => button.setAttribute('aria-label', text('print') + (i + 1)));
-  $('#total').textContent = '(' + entries.length + ')';
-  $('.filters').setAttribute('aria-label', text('filter'));
-  $('.filters').replaceChildren(...categories.map(key => {
-    const button = node('button', text(key));
-    button.value = key;
-    const count = entries.filter(entry => key === 'all' || entry.category === key).length;
-    button.append(node('sup', String(count)));
-    button.onclick = () => {
-      category = key;
-      renderResults();
-    };
-    return button;
-  }));
+  document.documentElement.lang=zh?'zh':'en';
+  $('#language').lang=zh?'en':'zh';
+  $('#language').textContent=zh?'EN':'中文';
+  document.querySelectorAll('[data-copy]').forEach(el=>el.textContent=text(el.dataset.copy));
+  for(const id of ['search','previous','next','grid','list']) $('#'+id).setAttribute('aria-label',text(id));
+  $('#timeline').textContent=text('timeline');
+  search.placeholder=text('search');
+  strip.setAttribute('aria-label',text('cards'));
+  [...strip.children].forEach((button,i)=>button.setAttribute('aria-label',text('print')+(i+1)));
+  $('#total').textContent='('+entries.length+')';
+  $('.filters').setAttribute('aria-label',text('filter'));
   renderResults();
+  renderPanel();
 }
 
 function sequence(entry) {
@@ -270,7 +417,24 @@ function showDetail() {
     dialog.close();
     return;
   }
-  $('#number').textContent = entry.id + '　' + text(entry.category) + (addedDate(entry) ? '　' + dateLabel(addedDate(entry)) : '');
+  $('#number').textContent = entry.id + '　' + (originalYear(entry) || text('unknownYear'));
+  const meta=$('#details-meta');
+  meta.replaceChildren();
+  for (const key of ['disciplines','styles','formats','resourceTypes']) {
+    const values=facetValues(entry,key);
+    if(values.length)meta.append(node('p',text(key)+': '+values.map(v=>label(key,v)).join(' / ')));
+  }
+  if(entry.creator)meta.append(node('p',text('creator')+': '+entry.creator));
+  if(originalYear(entry)){
+    const kind={project:'dateProject',launch:'dateLaunch',version:'dateVersion',documented:'dateDocumented'}[entry.originalDate.kind]||'dateProject';
+    const date=node('p',text(kind)+': '+originalYear(entry)+' · ');
+    date.append(link(entry.originalDate.source,text('dateSource')));
+    meta.append(date);
+  }
+  for(const [id,values] of Object.entries(entry.facets||{})){
+    const group=taxonomy.groups?.[id];
+    if(group&&values.length)meta.append(node('p',translated(group.label,id)+': '+values.map(v=>label('tag:'+id,v)).join(' / ')));
+  }
   const interactive = entry.id === 'C01' && !reducedMotion.matches;
   $('#study-preview').hidden = !interactive;
   $('#art').hidden = interactive;
@@ -279,13 +443,16 @@ function showDetail() {
   } else if (entry.study && !reducedMotion.matches) {
     const study = new Image();
     study.src = 'studies/' + entry.study + '.svg';
-    study.alt = entry.name;
+    study.alt = entry.name + ' · ' + text('originalStudy');
     study.className = entry.study;
     $('#art').replaceChildren(study);
   } else {
     $('#art').replaceChildren(sourcePreview(entry) || drawing(entry.id));
   }
   $('#name').textContent = entry.name;
+  const artLabel=node('p',text(interactive||entry.study&&!reducedMotion.matches?'originalStudy':previews[entry.id]?'screenshot':'sketch'),'art-label');
+  if(!interactive) $('#art').after(artLabel);
+  document.querySelectorAll('.art-label').forEach(el=>{if(el!==artLabel)el.remove();});
   $('#observation').textContent = observation(entry);
   const sources = $('#sources');
   sources.replaceChildren(link(entry.url, text('source')));
@@ -319,6 +486,8 @@ function bindControls() {
   $('#grid').onclick = () => { list = false; renderResults(); };
   $('#list').onclick = () => { list = true; renderResults(); };
   search.oninput = renderResults;
+  for(const b of $('.filters').querySelectorAll('[data-panel]'))b.onclick=()=>{activePanel=activePanel===b.dataset.panel?'':b.dataset.panel;renderPanel();};
+  $('#timeline').onclick=()=>{timeline=!timeline;order=timeline?'oldest':'newest';renderResults();};
   document.addEventListener('click', event => {
     const a = event.target.closest('a[href^="#"]');
     if (!a || a.hash === '#top' || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
@@ -354,22 +523,25 @@ function bindControls() {
 }
 
 async function loadFile(path) {
-  const response = await fetch(path);
+  const response = await fetch(path + '?v=' + encodeURIComponent(assetVersion));
   if (!response.ok) throw new Error(path);
   return response.text();
 }
 
 async function init() {
   buildStrip();
-  const [finds, homepages, portfolios, maps, datesJSON, previewsJSON] = await Promise.all([
+  const [finds, homepages, portfolios, maps, datesJSON, previewsJSON, taxonomyJSON, facetsJSON] = await Promise.all([
     loadFile('collections/finds.json'), loadFile('collections/homepages.md'),
     loadFile('collections/portfolios.md'), loadFile('maps.svg'), loadFile('collections/dates.json'),
-    loadFile('collections/previews.json')
+    loadFile('collections/previews.json'), loadFile('collections/taxonomy.json'), loadFile('collections/facets.json')
   ]);
   drawings = new DOMParser().parseFromString(maps, 'image/svg+xml');
   const dates = JSON.parse(datesJSON);
   previews = JSON.parse(previewsJSON);
   entries = [...JSON.parse(finds), ...readCollection(homepages, 'homepages', dates), ...readCollection(portfolios, 'portfolios', dates)];
+  taxonomy = JSON.parse(taxonomyJSON);
+  const metadata=JSON.parse(facetsJSON);
+  entries=entries.map(entry=>({...entry,...(metadata[entry.id]||{})}));
   bindControls();
   renderIndex();
   showDetail();

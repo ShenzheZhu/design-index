@@ -1,0 +1,1268 @@
+{
+  "A01": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "personal"
+      ]
+    },
+    "creator": "Kazuha Nakamoto"
+  },
+  "A02": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "layout": [
+        "columns"
+      ]
+    },
+    "creator": "Tsuyoshi Takahashi"
+  },
+  "A03": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "layout": [
+        "columns",
+        "index"
+      ]
+    },
+    "creator": "Joshua Kaplan"
+  },
+  "A04": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "typographic"
+    ],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "layout": [
+        "index",
+        "scale"
+      ]
+    },
+    "creator": "Francesco Marano"
+  },
+  "A05": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "layout": [
+        "columns",
+        "caption",
+        "baseline"
+      ]
+    },
+    "creator": "Emmi Wu"
+  },
+  "A06": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "minimalism"
+    ],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "layout": [
+        "scale",
+        "white-space"
+      ]
+    },
+    "creator": "Shunsuke Kudo"
+  },
+  "A07": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "editorial"
+    ],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "layout": [
+        "columns",
+        "caption"
+      ]
+    },
+    "creator": "Aurelia Peter"
+  },
+  "A08": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "editorial"
+    ],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "layout": [
+        "grid",
+        "columns"
+      ]
+    },
+    "creator": "Maximilian Kaspar"
+  },
+  "A09": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "editorial"
+    ],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "layout": [
+        "caption"
+      ]
+    },
+    "creator": "Eunji Lee"
+  },
+  "A10": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "layout": [
+        "index"
+      ]
+    },
+    "creator": "Hayley Lim"
+  },
+  "A11": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "layout": [
+        "columns"
+      ]
+    },
+    "creator": "Giancarlo Tosoni"
+  },
+  "A12": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "editorial"
+    ],
+    "facets": {
+      "site-type": [
+        "personal"
+      ]
+    },
+    "creator": "Lorenzo Cabra"
+  },
+  "A13": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "editorial"
+    ],
+    "facets": {
+      "site-type": [
+        "personal"
+      ]
+    },
+    "creator": "Rasmus Andersson"
+  },
+  "A14": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "minimalism",
+      "editorial"
+    ],
+    "facets": {
+      "site-type": [
+        "personal"
+      ]
+    },
+    "creator": "Sonja Zagermann"
+  },
+  "A15": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "editorial"
+    ],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "layout": [
+        "index",
+        "baseline"
+      ]
+    },
+    "creator": "Anthony Hobday"
+  },
+  "A16": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "minimalism"
+    ],
+    "facets": {
+      "site-type": [
+        "personal"
+      ]
+    },
+    "creator": "Frank Chimero"
+  },
+  "A17": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "layout": [
+        "caption"
+      ]
+    },
+    "creator": "Laura Jouan"
+  },
+  "A18": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "editorial"
+    ],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "layout": [
+        "caption",
+        "baseline"
+      ]
+    },
+    "creator": "Laurel Schwulst"
+  },
+  "A19": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "layout": [
+        "index",
+        "overlap"
+      ]
+    },
+    "creator": "Leo Arimoto"
+  },
+  "A20": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "typographic"
+    ],
+    "facets": {
+      "site-type": [
+        "personal"
+      ],
+      "layout": [
+        "scale"
+      ]
+    },
+    "creator": "Stephan Mann"
+  },
+  "B01": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "minimalism"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Bastien Forato"
+  },
+  "B02": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "editorial"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "caption",
+        "baseline"
+      ]
+    },
+    "creator": "Barbara Hennequin"
+  },
+  "B03": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "minimalism"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "white-space"
+      ]
+    },
+    "creator": "Studio Freight"
+  },
+  "B04": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "typographic"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "cropping"
+      ]
+    },
+    "creator": "Studio Mut"
+  },
+  "B05": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "index"
+      ]
+    },
+    "creator": "Studio Lin"
+  },
+  "B06": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Sennett Pang"
+  },
+  "B07": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Harris Blondman"
+  },
+  "B08": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "columns"
+      ]
+    },
+    "creator": "Claire Zhang"
+  },
+  "B09": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "typographic"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "scale"
+      ]
+    },
+    "creator": "Sophie Wietlisbach"
+  },
+  "B10": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "baseline"
+      ]
+    },
+    "creator": "Nathan Taylor"
+  },
+  "B11": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "editorial"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "columns"
+      ]
+    },
+    "creator": "Ursula Held"
+  },
+  "B12": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "columns"
+      ]
+    },
+    "creator": "Placebo Studio"
+  },
+  "B13": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "typographic",
+      "minimalism"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "white-space"
+      ]
+    },
+    "creator": "Leslie Xin"
+  },
+  "B14": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "typographic"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "columns"
+      ]
+    },
+    "creator": "Chris Gautschi"
+  },
+  "B15": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "typographic"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Lynn Fisher"
+  },
+  "B16": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Hao Wei Tu"
+  },
+  "B17": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Inko"
+  },
+  "B18": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "playful"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Graphic Thought Facility"
+  },
+  "B19": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "baseline"
+      ]
+    },
+    "creator": "Mike Matas"
+  },
+  "B20": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "caption"
+      ]
+    },
+    "creator": "Claudia Siegel"
+  },
+  "B21": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Nikki Makagiansar"
+  },
+  "B22": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "playful"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "columns",
+        "index"
+      ]
+    },
+    "creator": "Nicky Case"
+  },
+  "B23": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "typographic",
+      "playful"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "scale",
+        "overlap"
+      ]
+    },
+    "creator": "bryce.studio"
+  },
+  "B24": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "playful"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Shantell Martin"
+  },
+  "B25": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "editorial"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Quentin Hourie"
+  },
+  "B26": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Lamm & Kirch"
+  },
+  "B27": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "cropping"
+      ]
+    },
+    "creator": "Ann Griffin"
+  },
+  "B28": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Hannah Feldmeier"
+  },
+  "B29": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Shirley Wu"
+  },
+  "B30": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "collage"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "grid",
+        "overlap"
+      ]
+    },
+    "creator": "Kyo-ko Fujisaki"
+  },
+  "B31": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Siun"
+  },
+  "B32": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Practise"
+  },
+  "B33": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Paco Coursey"
+  },
+  "B34": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "editorial",
+      "typographic"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "columns"
+      ]
+    },
+    "creator": "Éloïsa Pérez"
+  },
+  "B35": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Paul Soulellis"
+  },
+  "B36": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "columns"
+      ]
+    },
+    "creator": "Order"
+  },
+  "B37": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "typographic"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "columns",
+        "caption"
+      ]
+    },
+    "creator": "Ming Tsai"
+  },
+  "B38": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "baseline"
+      ]
+    },
+    "creator": "Studio Doug"
+  },
+  "B39": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Studio FAX"
+  },
+  "B40": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "cropping"
+      ],
+      "navigation": [
+        "pagination"
+      ]
+    },
+    "creator": "Shogo Kishino (6D)"
+  },
+  "B41": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "index"
+      ]
+    },
+    "creator": "Loes Claessens"
+  },
+  "B42": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "columns",
+        "white-space"
+      ]
+    },
+    "creator": "Luka Löhner"
+  },
+  "B43": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "columns"
+      ]
+    },
+    "creator": "sjondebaron (Robin Kamping)"
+  },
+  "B44": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Studio South"
+  },
+  "B45": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "A Practice for Everyday Life"
+  },
+  "B46": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "typographic"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "scale"
+      ]
+    },
+    "creator": "Studio Dumbar"
+  },
+  "B47": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "typographic"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "cropping"
+      ]
+    },
+    "creator": "Made by Six"
+  },
+  "B48": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Wolff Olins"
+  },
+  "B49": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ],
+      "layout": [
+        "index"
+      ]
+    },
+    "creator": "Ashley Kinnard Studio"
+  },
+  "B50": {
+    "disciplines": [
+      "web-design"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "minimalism"
+    ],
+    "facets": {
+      "site-type": [
+        "portfolio"
+      ]
+    },
+    "creator": "Textbook Studio"
+  }
+}
