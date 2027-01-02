@@ -80,7 +80,7 @@ let creatorFilter = params.get('creator') || '';
 let activePanel = '';
 let showStylePool = false;
 let taxonomy = {};
-const assetVersion = document.currentScript?.src.split('?v=')[1] || 'taxonomy-1';
+const assetVersion = document.currentScript?.src.split('?v=')[1] || '20270102-1';
 let list = params.get('view') === 'list';
 params.delete('sort');
 search.value = params.get('q') || '';

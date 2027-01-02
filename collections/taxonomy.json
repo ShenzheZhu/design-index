@@ -1045,6 +1045,10 @@
         "parametric": [
           "Parametric",
           "参数化"
+        ],
+        "dithering": [
+          "Dithering",
+          "抖动网点"
         ]
       }
     },

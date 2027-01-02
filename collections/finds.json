@@ -1,5 +1,240 @@
 [
   {
+    "id": "C15",
+    "name": "Masaki Ando — mskand.dog",
+    "url": "https://mskand.dog/",
+    "creator": "Masaki Ando",
+    "dateAdded": "2027-01-02",
+    "originalDate": {
+      "year": 2026,
+      "kind": "launch",
+      "source": "https://mskand.dog/blog/new-personal-website/"
+    },
+    "disciplines": [
+      "web-design",
+      "typography-editorial"
+    ],
+    "formats": [
+      "website"
+    ],
+    "styles": [
+      "typographic",
+      "editorial",
+      "minimalism"
+    ],
+    "resourceTypes": [
+      "creator"
+    ],
+    "facets": {
+      "site-type": [
+        "personal",
+        "portfolio"
+      ],
+      "layout": [
+        "columns",
+        "index",
+        "white-space"
+      ],
+      "navigation": [
+        "directory",
+        "menu"
+      ],
+      "type": [
+        "sans"
+      ]
+    },
+    "en": "Four numbered chapters and two appendices make a personal site read like a small book; the home page doubles as a type specimen. In Works, a list toggle removes thumbnails. In the blog, another toggle moves figures from the side margin into the primary reading column.",
+    "zh": "四个编号章节和两个附录让个人站像一本小书，首页也成了字体样张。作品区可切换纯列表；文章中还可以把旁栏插图移回正文，读者自己选择阅读节奏。",
+    "via": "https://mskand.dog/blog/new-personal-website/",
+    "credit": "Masaki Ando",
+    "related": [
+      "A04",
+      "A15",
+      "A18"
+    ]
+  },
+  {
+    "id": "C14",
+    "name": "Mater — Material Archive",
+    "url": "https://mater.digital/",
+    "creator": "Victor Hwang & Maddie Rose Hills",
+    "dateAdded": "2027-01-02",
+    "originalDate": {
+      "year": 2026,
+      "kind": "launch",
+      "source": "https://mater.digital/about/"
+    },
+    "disciplines": [
+      "web-design",
+      "typography-editorial",
+      "tools-knowledge"
+    ],
+    "formats": [
+      "website",
+      "archive"
+    ],
+    "styles": [
+      "editorial",
+      "minimalism",
+      "monochrome"
+    ],
+    "resourceTypes": [
+      "editorial",
+      "creator"
+    ],
+    "facets": {
+      "site-type": [
+        "archive",
+        "editorial"
+      ],
+      "layout": [
+        "columns",
+        "index",
+        "white-space"
+      ],
+      "navigation": [
+        "directory",
+        "filters"
+      ],
+      "type": [
+        "serif"
+      ],
+      "resource-kind": [
+        "archive"
+      ]
+    },
+    "en": "A narrow, italic index floats among tiny blue-toned images. Selecting a material moves the directory to the left, leaving the same vocabulary beside an expanded reading page. Sorting by alphabet or recent updates and filtering by content origin are small gestures rather than separate screens.",
+    "zh": "极窄的斜体目录浮在浅蓝底与微型图像之间。点选一种材料，目录移到左边，旁边展开独立阅读区；按字母或更新排序、筛选内容来源都在原有结构里完成。",
+    "via": "https://www.itsnicethat.com/articles/victor-hwang-mater-graphic-design-160926",
+    "credit": "It’s Nice That",
+    "related": [
+      "C08",
+      "A18"
+    ]
+  },
+  {
+    "id": "C13",
+    "name": "Hardware Archive — 五金事典",
+    "url": "https://hardwarearchive.org/",
+    "creator": "Liang-Jung Chen",
+    "dateAdded": "2027-01-02",
+    "originalDate": {
+      "year": 2022,
+      "kind": "project",
+      "source": "https://tokyoartsandspace.jp/en/creator/index/C/1783.html"
+    },
+    "disciplines": [
+      "web-design",
+      "industrial-object",
+      "graphic-branding"
+    ],
+    "formats": [
+      "website",
+      "archive"
+    ],
+    "styles": [
+      "playful",
+      "utility",
+      "typographic"
+    ],
+    "resourceTypes": [
+      "editorial",
+      "institution",
+      "creator"
+    ],
+    "facets": {
+      "site-type": [
+        "archive"
+      ],
+      "layout": [
+        "grid",
+        "caption",
+        "scale"
+      ],
+      "navigation": [
+        "scroll"
+      ],
+      "type": [
+        "pixel"
+      ],
+      "space": [
+        "mechanism"
+      ]
+    },
+    "en": "A pale graph-paper grid is repeated behind objects that would rarely appear in a gallery: hinges, hooks, bolts and repair stickers. Every object gets a small catalogue number and caption, but retains its own proportions. The plain reference surface makes the strange shapes rather than the layout the spectacle.",
+    "zh": "铰链、挂钩、螺栓、障子修补贴，都被放在同一种浅蓝格纸上。物件保留自己的比例，每件只配小编号与名称。布局不抢戏，五金本身那些奇怪的造型就成了主角。",
+    "via": "https://www.itsnicethat.com/articles/liang-jung-chen-hardware-archive-digital-project-090724/",
+    "credit": "It’s Nice That",
+    "related": [
+      "B36",
+      "C08"
+    ]
+  },
+  {
+    "id": "C12",
+    "name": "LOW←TECH MAGAZINE — Solar website",
+    "url": "https://solar.lowtechmagazine.com/",
+    "creator": "Kris De Decker, Roel Roscam Abbing & Marie Otsuka",
+    "dateAdded": "2027-01-02",
+    "originalDate": {
+      "year": 2018,
+      "kind": "launch",
+      "source": "https://solar.lowtechmagazine.com/2018/09/how-to-build-a-low-tech-website"
+    },
+    "disciplines": [
+      "web-design",
+      "typography-editorial",
+      "product-ui-ux"
+    ],
+    "formats": [
+      "website",
+      "article"
+    ],
+    "styles": [
+      "editorial",
+      "utility",
+      "lo-fi"
+    ],
+    "resourceTypes": [
+      "creator",
+      "open-source",
+      "editorial"
+    ],
+    "facets": {
+      "site-type": [
+        "editorial"
+      ],
+      "layout": [
+        "grid",
+        "columns"
+      ],
+      "navigation": [
+        "menu",
+        "directory"
+      ],
+      "type": [
+        "serif"
+      ],
+      "technique": [
+        "dithering"
+      ],
+      "feedback": [
+        "state"
+      ],
+      "platform": [
+        "web"
+      ]
+    },
+    "en": "Browser-default type and dithered illustrations give the magazine a distinctive print-like surface while reducing downloaded image weight. The yellow-and-blue page background is designed as a battery-voltage indicator; the power page explains why the solar-hosted site may go offline. A genuine system constraint becomes part of the interface.",
+    "zh": "默认字体和抖动网点图像既像老印刷物，又减少图片传输体积。黄蓝背景被设计成电池电压状态指示，Power 页面解释太阳能服务器何时可能离线。系统限制不再藏在幕后，而是界面的一部分。",
+    "via": "https://www.commarts.com/webpicks/low-tech-magazine",
+    "credit": "Communication Arts",
+    "related": [
+      "C02",
+      "A18"
+    ]
+  },
+  {
     "id": "C11",
     "name": "Press — ui.toys",
     "category": "motion",
@@ -76,6 +311,11 @@
       "component": [
         "combobox"
       ]
+    },
+    "originalDate": {
+      "year": 2019,
+      "kind": "launch",
+      "source": "https://iainbean.com/posts/2024/five-years-of-component-gallery/"
     }
   },
   {
@@ -119,6 +359,11 @@
       "transition": [
         "spring"
       ]
+    },
+    "originalDate": {
+      "year": 2026,
+      "kind": "documented",
+      "source": "https://tympanus.net/codrops/discover/dialkit/"
     }
   },
   {

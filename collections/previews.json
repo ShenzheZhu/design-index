@@ -462,5 +462,29 @@
     "source": "https://ui.toys/003/",
     "capturedOn": "2026-12-26",
     "kind": "screenshot"
+  },
+  "C15": {
+    "file": "previews/C15.webp",
+    "source": "https://mskand.dog/",
+    "capturedOn": "2027-01-02",
+    "kind": "screenshot"
+  },
+  "C14": {
+    "file": "previews/C14.webp",
+    "source": "https://mater.digital/",
+    "capturedOn": "2027-01-02",
+    "kind": "screenshot"
+  },
+  "C13": {
+    "file": "previews/C13.webp",
+    "source": "https://hardwarearchive.org/",
+    "capturedOn": "2027-01-02",
+    "kind": "screenshot"
+  },
+  "C12": {
+    "file": "previews/C12.webp",
+    "source": "https://solar.lowtechmagazine.com/",
+    "capturedOn": "2027-01-02",
+    "kind": "screenshot"
   }
 }
